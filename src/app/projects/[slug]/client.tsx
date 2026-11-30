@@ -16,6 +16,7 @@ import { MarkdownText } from '@/components/MarkdownText';
 import { fadeInUp, standardDuration, standardEase } from '@/lib/animations';
 import { isVideoMedia, isYouTubeUrl } from '@/lib/media';
 import { getProjectImageMode, shouldUseWhiteImageBg } from '@/lib/imagePresentation';
+import { getProjectTagLabels } from '@/lib/canonicalTags';
 import { Project } from '@/lib/projects';
 import { Writing } from '@/lib/writing';
 import { formatDate, getDuration, accentVars } from '@/lib/utils';
@@ -34,6 +35,7 @@ export default function ProjectDetailClient({
   children,
 }: ProjectDetailClientProps) {
   const hasSubpageNav = Boolean(project.subpages && project.subpages.length > 0);
+  const tagLabels = getProjectTagLabels(project.tags);
   const narrativeMedia = useMemo(
     () =>
       new Set(
@@ -173,11 +175,16 @@ export default function ProjectDetailClient({
                 <span className="text-[var(--text-secondary)]">Completed:</span>{' '}
                 <span className="font-semibold">{formatDate(project.dates.end)}</span>
               </span>
-              <span className="px-3 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-paper)]">
-                <span className="text-[var(--text-secondary)]">Category:</span>{' '}
-                <span className="font-semibold capitalize">{project.tags[0]}</span>
-              </span>
             </div>
+            {tagLabels.length > 0 && (
+              <ul aria-label="Project tags" className="mt-3 flex min-w-0 flex-wrap gap-2 text-xs">
+                {tagLabels.map((tag) => (
+                  <li key={tag} className="max-w-full break-words rounded-full px-2.5 py-1 accent-tag">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
             {project.openingSummary && (
               <ProjectOpeningSummary summary={project.openingSummary} />
             )}

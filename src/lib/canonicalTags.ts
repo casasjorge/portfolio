@@ -54,3 +54,8 @@ export function getCanonicalLabels(tags: string[]): string[] {
     .filter((canonical) => tags.some((tag) => canonical.matchTags.includes(tag)))
     .map((canonical) => canonical.label);
 }
+
+export function getProjectTagLabels(tags: string[]): string[] {
+  const labels = tags.map((tag) => tag.replace(/-/g, ' ').trim().toLowerCase());
+  return [...new Set(labels.filter(Boolean))];
+}
