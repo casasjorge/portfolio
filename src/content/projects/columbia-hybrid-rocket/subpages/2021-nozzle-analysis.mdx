@@ -4,13 +4,13 @@ export const meta = {
   "heroMedia": "/projects/columbia-hybrid-rocket/2020/2020-columbia-rockets-cfd-contour-full-optimized-01.png"
 }
 
-During remote operations, I used CFD to compare the first nozzle contour with a revised design. The comparison asked whether the change altered the expansion field and the predicted performance under the modeled operating conditions.
+During remote operations, I returned to a question the first year's simulations had raised. The original nozzle's flow plot showed a feature where the gas was changing speed and pressure abruptly. I used computational fluid dynamics, or CFD, to compare the original nozzle shape with a revised one and see what changed in the model.
 
 ## Comparing Flow Fields and Performance
 
-I first used the baseline Mach and pressure fields to locate where the model indicated departures from the intended expansion. I then compared those fields with the revised contour, using the same visual scales where the underlying data permit. The model indicated that the shock feature shifted farther downstream in the revised case. Examining the fields alongside the integrated performance metrics helped separate a localized change in the flow from a change in the reported thrust prediction.
+I compared plots of gas speed and pressure to see where the abrupt change appeared in each model. The revised case placed this feature, called a shock, farther downstream. Looking at the plots and the overall thrust prediction together helped answer a question the picture alone could leave open. Did the model show a local change in the flow, a change in overall predicted performance, or both?
 
-The project record reports approximately 3.3% higher specific impulse and 3.6% higher thrust for the revised case relative to the first-generation simulation. Those values describe the difference between two modeled cases. Their interpretation depends on the comparability of the operating conditions and on mesh, solver, and model sensitivity. The available project record does not tie these deltas to a matched measurement campaign.
+The project record reports approximately 3.3% higher specific impulse, a measure of how efficiently a rocket uses propellant, and 3.6% higher thrust in the revised simulation. Those figures describe a comparison between modeled cases. Their interpretation depends on the simulated conditions and on how the numerical model was set up. Measuring the same improvement on hardware would require comparable test data from both versions.
 
 ![Computed contours near the throat of the original nozzle](/projects/columbia-hybrid-rocket/2020/2020-columbia-rockets-cfd-throat-zoom-baseline-01.png)
 *Baseline CFD result, focused on the throat region.*

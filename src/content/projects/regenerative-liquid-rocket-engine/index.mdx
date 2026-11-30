@@ -9,7 +9,7 @@
   ],
   "heroImage": "/projects/regenerative-liquid-rocket-engine/pulsar-section-view-landscape.png",
   "heroImageMode": "technical-diagram",
-  "shortDescription": "I developed the Pulsar engine layout and cooling model, then inspected sectioned prototypes for manufacturability.",
+  "shortDescription": "I explored how to cool and manufacture a liquid rocket engine, then cut open prototype parts to see what fabrication produced.",
   "gallery": [
     "/projects/regenerative-liquid-rocket-engine/pulsar-engine_chamber-cad-iso.png",
     "/projects/regenerative-liquid-rocket-engine/pulsar-engine_argon-pressurant-loop-cad.png",
@@ -41,22 +41,24 @@
   "draft": false,
 }
 
-Pulsar is an ongoing liquid-engine development project constrained by the fabrication processes available to me. I developed the system schematic and component layout alongside a one-dimensional regenerative cooling model. The layout made component and instrumentation interfaces explicit. The thermal model provided a way to relate the assumed heat load to coolant and wall temperature predictions. Those predictions depend on the boundary conditions and material and fluid properties used in the analysis.
+A liquid rocket engine has to direct very hot gas through hardware that will survive exposure to it. Regenerative cooling uses one of the propellants to absorb heat from the engine walls on its way to combustion. That makes cooling a question about the whole engine, including where heat enters the hardware, where it goes, and which features can actually be manufactured and inspected.
 
-## Thermal Modeling
+I developed the Pulsar system schematic and layout alongside an early cooling model. The schematic helped me see how the components and instruments would connect. The model helped me decide where the thermal assumptions warranted a closer look. The engineering work moved between those representations and the fabrication processes I had available.
 
-The analysis tracks how gas-side heating changes along the flow path, where it drives heat transfer through the wall into the coolant. I used the predicted temperature distribution to identify regions that needed further review in the design.
+## Following the Heat Through the Engine
+
+Heat travels from the hot gas through the metal wall into the cooler fluid. The load changes along the engine, so a single average temperature would hide where the wall faced the greatest demand. I used a one-dimensional model, which follows conditions along the engine's length, to see how the estimates changed from one region to the next. The estimates depend on the assumed heat load and on how the model describes the material and fluid.
 
 ![Predicted gas temperature along the Pulsar flow path](/projects/regenerative-liquid-rocket-engine/pulsar-engine_gas-temperature-profile.gif)
 *Gas temperature from the thermal analysis. Sustained operating temperatures still require measurements on the corresponding hardware.*
 
 ## Fabrication and Inspection
 
-I fabricated welded chamber and nozzle prototypes and inspected sectioned welds and internal passages. A sectioned part provides direct evidence about the geometry and workmanship visible at the cut. Comparing those features with the corresponding CAD helped identify which interfaces and internal features needed revision. This was useful because the prototype processes imposed constraints on access and inspection that a nominal solid model did not capture.
+An internal passage can look clear in a digital model and be difficult to inspect in a closed part. I fabricated welded chamber and nozzle prototypes and examined cut sections of welds and internal features. A cross-section made it possible to compare what the process produced at a specific location with what the drawing called for. It also showed where limited access made a detail difficult to inspect or revise.
 
 ![Sectioned injector prototype showing internal passages](/projects/regenerative-liquid-rocket-engine/pulsar-engine_injector-internal-channel-view.jpg)
 *The section exposes internal features for comparison with the corresponding CAD revision.*
 
-## Evidence by Development Stage
+## What Each Piece of Evidence Can Show
 
-The system schematic records design intent. The model predicts temperatures under its stated assumptions, and the sectioned parts provide evidence about the internal features I could inspect. Operating performance still requires test data tied to the tested hardware revision.
+Each artifact answers a different engineering question. The schematic records how I intended the system to connect. The model estimates where heating might be most demanding. A cut part shows what was built at the inspected location. Assessing performance during operation requires its own test record tied to the specific hardware revision.

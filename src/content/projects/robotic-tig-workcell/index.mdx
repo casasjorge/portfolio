@@ -1,6 +1,6 @@
 export const project = {
   "title": "Robotic TIG Workcell",
-  "shortDescription": "I integrated a cobot, torch mount, workholding, and CAM postprocessor for repeatable TIG welding paths.",
+  "shortDescription": "I integrated a welding robot, torch, and fixtures so a programmed path could line up with the joint on the workbench.",
   "heroImage": "/projects/robotic-tig-workcell/workcell-schematic.webp",
   "heroImageMode": "technical-diagram",
   "tags": ["manufacturing", "robotics", "welding", "cam", "workholding"],
@@ -18,16 +18,20 @@ export const project = {
   "draft": false,
 }
 
-I worked on a collaborative robot cell for repetitive, high-mix TIG welding. The challenge was to preserve the relationship between the programmed path and the physical joint as parts and orientations changed. A workable cell needed the robot, torch, fixture, and CAM output to share a consistent geometric reference.
+In TIG welding, an arc from the torch supplies the heat that joins the metal. An experienced welder can adjust the torch to follow a real seam. A robot typically follows a programmed path, so the location of the joint matters just as much as the robot's ability to repeat a motion.
+
+I worked on a collaborative robot cell for a shop that needed repeatable passes across different part types. My work covered equipment selection, the torch mount, fixtures, and robot programming. The question that connected them was simple to state. When the robot moves to the coordinates in its program, is the torch where the joint actually is?
 
 ## The Torch, the Joint, and the Fixture
 
-I developed a custom mount for a commercial torch and designed workholding in Fusion. The mount defines the torch’s position relative to the robot wrist. The fixture locates the joint relative to the workpiece reference. For a part that needs more than one orientation, I considered how each setup changes torch access and the clearance around the part. A path can be geometrically correct in CAM and still be impractical once the fixture, mount, and workpiece occupy the same space.
+I developed a custom mount for a commercial torch and designed workholding in Fusion. The mount establishes where the torch tip sits relative to the robot's wrist. The fixture gives the workpiece a repeatable position. Together they relate the robot's movement to the seam. A program can follow the right line in the model and still miss the physical joint if either reference is off.
+
+Changing a part's orientation can improve access to one seam and put a clamp in the way of another. I considered torch access and clearance for each setup as part of fixture design. This was a reason to plan the fixture and the robot path together.
 
 ## From Toolpath to Robot Program
 
-I developed a custom postprocessor to carry multi-orientation CAM paths into the robot program. Each programmed pass depends on the torch orientation and the part reference used for that setup. This let me work through the relationship between path geometry and physical access while keeping the location of the joint explicit.
+CAM describes a path on a model. The robot program has to express that path as movements in the workcell, with the tool pointed appropriately throughout the pass. I developed a custom postprocessor for that translation. The program carried the relationship between the part reference and the torch orientation across setups, where the same joint can appear in a different place relative to the robot.
 
 ## What Still Needs Measuring
 
-I treated weld inspection and cell throughput as separate questions from whether the robot can execute a path. Inspection depends on the finished joint. Throughput also includes loading, setup, and changeover. I evaluated seam localization as a possible extension to the cell.
+Executing the planned motion is one milestone. Inspection of the finished joint addresses weld quality, and a time study would account for loading, setup, and changeover as well as the pass itself. I also evaluated seam localization as a possible extension. That would let the system use a measurement of where the joint is on an individual part, in addition to locating it through the fixture.

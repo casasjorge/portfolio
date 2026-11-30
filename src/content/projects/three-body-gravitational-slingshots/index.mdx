@@ -8,13 +8,13 @@
     "research"
   ],
   "heroImage": "/projects/three-body-gravitational-slingshots/hero.jpg",
-  "shortDescription": "I model gravity assists in eccentric binaries and compare energy-gain outcomes against isolated moving-body controls.",
+  "shortDescription": "I simulate close encounters with pairs of orbiting bodies to see which approaches give a passing object an energy boost.",
   "openingSummary": {
-    "problem": "How does an eccentric binary change the range of encounters that produce a specified energy gain?",
-    "role": "Developed the numerical framework with Dr. David Kipping.",
-    "method": "Propagated a fixed sample of 8,192 planar trajectories and compared effective widths against isolated moving-body controls.",
-    "result": "The binary's advantage depended on the incoming speed, energy threshold, and control.",
-    "status": "Provisional numerical result. Sensitivity to integration boundaries and trajectory precision remains part of the comparison."
+    "problem": "Which approaches to a pair of orbiting bodies give a passing object a substantial energy boost?",
+    "role": "Developed the simulation and comparison with Dr. David Kipping.",
+    "method": "Simulated 8,192 trajectories in a plane and compared the binary with single-body encounters.",
+    "result": "The comparison depended on the arrival speed, the size of the gain being counted, and which single body served as the reference.",
+    "status": "Provisional simulation result. Some trajectories changed when checked at higher numerical precision."
   },
   "mediaModes": {
     "/projects/three-body-gravitational-slingshots/best_candidate.png": "technical-diagram",
@@ -51,19 +51,21 @@
   "draft": false,
 }
 
-I study gravitational assists in eccentric binaries with Dr. David Kipping. The comparison asks how much of the incoming phase space leads to escape above an energy threshold, and how that range changes when the encounter is reduced to a single moving body.
+A spacecraft can change its route and speed by flying past a moving planet. The planet's gravity bends the spacecraft's path. Viewed from the planet, the spacecraft arrives and departs at the same speed in an ideal flyby. Viewed from the Sun, the change in direction relative to the planet's motion can raise or lower the spacecraft's energy.
 
-## Model and Comparison
+I study a version of this problem with Dr. David Kipping in which two bodies orbit each other on an elongated path. As their separation and speed change through the orbit, an incoming object can meet the same pair in very different arrangements. I wanted to know how many approaches in a specified range lead to a meaningful energy gain, and how that compares with an encounter involving only one moving body.
 
-I treat the incoming object as a test particle and compare its change in specific orbital energy in the binary center-of-mass frame. In the isolated scattering problem, the incoming and outgoing asymptotic speeds match in the scatterer's rest frame. In the binary frame, a deflection can change the particle’s energy. The frame and metric matter because a large deflection or a large velocity-vector change can accompany a modest energy gain.
+## How to Compare Two Gravity Assists
 
-The experiment samples incoming directions, binary phases, and signed impact parameters. I compare the binary with isolated moving-star and moving-companion controls. For each incoming speed and energy-gain threshold, I estimate an effective planar width by weighting the sampled range of impact parameters by the fraction of trajectories that escape and exceed the threshold. Normalizing that width by the binary semimajor axis makes the comparisons explicit. Its interpretation remains tied to the chosen incoming distribution and finite integration domain.
+I model the incoming object as a test particle. It feels the gravity of both orbiting bodies, and its own mass is small enough to leave their orbit effectively unchanged. I measure its change in orbital energy per unit mass from the perspective of the pair's center of mass. That common frame lets me compare the binary with a moving star alone and with a moving companion alone.
+
+One spectacular trajectory illustrates a possible outcome. To see how often it matters in this experiment, I also count the approaches that produce it. I vary the direction of approach, where the bodies are in their orbit at arrival, and how far to either side the incoming path is aimed. For a given arrival speed and gain threshold, I multiply the sampled span of approach offsets by the fraction that escape with enough energy. This gives an effective width for encounters that meet the threshold, in the plane of the binary's orbit. I express that width relative to the size of the orbit so the comparison has a common scale.
 
 ![Exploratory trajectory tracks in the companion frame](/projects/three-body-gravitational-slingshots/trajectory_tracks_planet.png)
 *Exploratory tracks shown in the companion frame. The controlled comparison uses specific energy measured in the binary center-of-mass frame.*
 
-## Numerical Sensitivity and Provisional Result
+## What Changed When I Moved the Boundary
 
-In a fixed study of 8,192 trajectories, I tested sensitivity to the integration boundary and to the sampled range of impact parameters. For the boundary comparison, I continued the same trajectories to preserve the sampled binary phases. Unresolved trajectories contributed bounds on the estimated width. Selected trajectories also received tighter numerical checks to assess whether their inferred gains were stable.
+A simulation has to stop somewhere. An object that looks as though it is leaving at one stopping point may still be close enough for the binary to change its energy. For a fixed set of 8,192 trajectories, I continued the same encounters farther outward so their starting conditions stayed comparable. I also checked the range of approach offsets and put bounds on the width when a trajectory's outcome remained unresolved.
 
-The comparisons depended on the threshold and the control. At the lower incoming speed, the comparison with the moving star was more favorable to the binary at the stronger-gain threshold. At the weaker threshold, the estimated difference had the opposite sign and its interval included zero. The study did not establish global equivalence across the tested boundaries and impact domains under the prespecified tolerance, and two targeted trajectory precision checks failed. The current result therefore supports a threshold-dependent comparison for the specified planar experiment.
+At the lower incoming speed, the binary compared more favorably with the moving star at the stronger-gain threshold. At the weaker threshold, the estimated difference had the opposite sign and the uncertainty interval included zero. Two targeted precision checks failed, and the study left open whether the widths agree across the tested boundaries and approach ranges within the chosen tolerance. The result is provisional. It describes this set of planar encounters and shows why the definition of a successful assist changes the comparison.

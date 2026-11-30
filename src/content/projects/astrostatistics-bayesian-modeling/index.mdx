@@ -8,7 +8,7 @@ export const project = {
     "research"
   ],
   "heroImage": "/projects/astrostatistics-bayesian-modeling/hero.jpg",
-  "shortDescription": "I used regression, Bayesian sampling, and model comparison to evaluate astrophysical inferences from noisy data.",
+  "shortDescription": "Five studies use noisy astronomical measurements to ask what we can infer about planets, stars, galaxies, and cosmic expansion.",
   "gallery": [
     "/projects/astrostatistics-bayesian-modeling/hero.jpg",
     "/projects/astrostatistics-bayesian-modeling/Fig15_Lab1_HubbleTime_s01_lab_1_hubble_time_jorge_casas_pablo_drake_p01_3ea6a2e471.png",
@@ -39,39 +39,47 @@ export const project = {
   "draft": false,
 }
 
-In five computational studies, I used regression, Bayesian sampling, and model comparison to determine what astronomical observations can constrain. Each study paired a physical model with a diagnostic suited to a particular failure mode, from poorly identified orbital phases to correlated structure in a light curve.
+A telescope gives us measurements such as brightness, color, and wavelength. The quantities we care about, such as an object's temperature or a planet's orbit, usually have to be inferred. Two explanations can fit the same observations, and a good fit can still leave important parameters uncertain. Across five studies, I used different ways of checking what each data set could tell me.
 
-## Model Complexity and Predictive Performance
+## Does Another Planet Improve the Prediction?
 
-In a course study of Gliese 581, I fitted candidate Keplerian models to radial-velocity observations and examined whether an additional planet improved the model beyond its fit to the original data. I compared models using information criteria and cross-validation, then inspected parameter behavior in the sampled fits. The higher-complexity models did not consistently improve held-out performance in this analysis, and some orbital phases remained poorly constrained. The result concerns the support for the additional component under the study's data and model assumptions.
+A planet tugs on its star as they orbit one another. From Earth, that motion appears as a small shift in the star's spectrum as it moves toward or away from us. In the Gliese 581 data, the question was whether adding another orbit helped explain those shifts.
+
+I fitted several candidate sets of orbits. A model with more planets has more freedom to match the measured points, so I tested how it predicted observations that had been held out of the fit. The more complex models did not consistently predict those observations better, and some orbital phases remained poorly constrained. The verdict applies to the data and models in the study.
 
 ![Gliese 581 model ranking and fold-by-fold validation](/projects/astrostatistics-bayesian-modeling/Fig37_Lab4_RV_ModelSelection_s03_we_will_also_test_the_performance_of_our_models_using_three_p05_993621b6e1.png)
 *Held-out performance across folds tests whether an improvement in fit survives when part of the radial-velocity record is withheld.*
 
 ## Data Precision and Galaxy Rotation Curves
 
-For the rotation-curve project, I compared disk-plus-halo and modified-gravity models. I used fits and posterior diagnostics to examine how strongly the observations constrained the parameters, then generated synthetic data with scaled uncertainties to test how measurement precision affected the model comparison. This made it possible to separate two questions: whether either model can describe the current observations, and what change in data quality would make the models easier to distinguish. The synthetic study was conditional on the selected models and noise assumptions.
+A galaxy rotation curve shows how fast material orbits at different distances from the center. The same measured curve can support different explanations for the gravitational pull. I compared models with a visible disk and a dark matter halo against models using a modified gravity law.
+
+I checked which model parameters the observations could constrain, then made synthetic observations and varied their uncertainties. That let me ask how precise the measurements would need to be before the two candidate explanations became easier to distinguish. The answer depends on the models and measurement errors assumed in the synthetic study.
 
 ![Galaxy rotation-curve fits under dark matter and MOND models](/projects/astrostatistics-bayesian-modeling/Fig02_DarkMatter_s01_ind_project_dark_matter_jorge_casas_p02_c20c02c1bb.png)
 *Fits to the observed rotation curves. The synthetic study varied the measurement uncertainties separately to see when the candidate models become easier to distinguish.*
 
 ## Expansion Rate and Hubble Time
 
-I fit the low-redshift relation $v = H_0 d$ to Type Ia supernova observations with inverse-variance weights. I used resampling to propagate the uncertainty in the expansion rate into the Hubble time $t_H = H_0^{-1}$. The latter is a characteristic timescale. Inferring a cosmological age requires an expansion history.
+Type Ia supernovae give astronomers a way to estimate distances. At low redshift, comparing those distances with recession speeds gives an estimate of the local expansion rate. I fitted the relationship $v = H_0 d$ with more weight given to measurements with smaller reported uncertainties.
+
+I used resampling to see how uncertainty in the fitted slope carried through to its reciprocal, the Hubble time. That number gives a characteristic timescale for expansion. Estimating the age of the universe also requires knowing how the expansion rate has changed over time.
 
 ![Distance–velocity fit for Type Ia supernovae](/projects/astrostatistics-bayesian-modeling/Fig17_Lab1_HubbleTime_s02_the_relationship_between_distance_and_velocity_seems_linear_p01_3341e572d4.png?bg=white)
 *The supernova distance–velocity data used to estimate the local slope.*
 
 ## Brown-Dwarf Temperature Inference
 
-I fitted a Planck-law spectrum using Markov chain Monte Carlo. Temperature shapes the spectrum, while a fitted normalization scales the predicted flux. I used chain diagnostics and compared temperature priors to assess how strongly the available spectrum constrained those parameters.
+The spectrum of a brown dwarf carries information about its temperature. In my simplified model, temperature changes the shape of the thermal spectrum, while a separate parameter scales its overall brightness. Several combinations can describe a limited wavelength range well, so I used Bayesian sampling to inspect which combinations the observations supported. I also varied the starting assumptions about temperature to see how much they influenced the estimate.
 
 ![Brown-dwarf sampling diagnostics for temperature and normalization](/projects/astrostatistics-bayesian-modeling/Fig20_Lab2_BrownDwarfMCMC_s01_lab_2_mcmc_jorge_casas_pablo_drake_p03_9a8e03dbc9.png?bg=white)
 *Diagnostics from the brown-dwarf spectral fit and its temperature and normalization parameters.*
 
 ## Transit Signal Extraction
 
-I estimated periodic systematics from the broader light curve and fitted a baseline with a linear drift and two sinusoidal terms. I then checked how residual RMS changed under binning. For independent errors it falls approximately as $N^{-1/2}$, so its behavior provides a check for residual time correlation before interpreting the recovered transit depth.
+When a planet crosses in front of a star, it produces a small dip in the star's measured brightness. A slow drift or a repeating instrumental signal can obscure that dip. I used the broader brightness record to fit those background patterns before estimating the transit depth.
+
+I then checked what happened when nearby measurements were averaged. Independent errors tend to decrease predictably with averaging. If the leftover fluctuations persist, nearby measurements may share an error and give less independent information than their number suggests.
 
 ![Recovered transit depth and residual diagnostics](/projects/astrostatistics-bayesian-modeling/Fig28_Lab3_Transits_s03_the_transit_depth_of_0_000117_0_000004_with_respect_to_the_n_p03_80b61ce9f8.png)
 *Transit fitting after removal of the modeled baseline and periodic systematics.*

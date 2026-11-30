@@ -25,11 +25,15 @@ export const project = {
   "draft": false,
 }
 
-During a test, an operator needs to know which device is reporting, how the signal is changing, and when the latest reading arrived. After the run, the same reading needs to be retrievable by device, timestamp, and measurement. I worked on both sides of that problem: the ground-side ingestion stack and the web interface that turns incoming messages into an operator view.
+Telemetry lets you see measurements from equipment you may be operating at a distance. During a run, a changing temperature or a flat line can prompt a closer look. Afterward, you need enough information to find that same moment and see what the device actually reported.
+
+I worked on the ground-side software that receives those readings and the browser dashboard that displays them. The central design question was how to make one reading useful twice, first as a point an operator can react to and later as a record someone can examine.
 
 ## One Reading, Two Paths
 
-A message carries a device identifier in its MQTT topic and a timestamp and measured fields in its payload. The dashboard subscribes over WebSockets and adds numeric values to a buffer for each device and metric. In the ground stack, a separate subscriber extracts those same fields with Telegraf and writes them to InfluxDB. Grafana queries the stored series. This arrangement gives a reviewer a record they can use after the browser display has moved on.
+MQTT is a messaging protocol. A device publishes to a named channel, called a topic, and a broker delivers the message to listeners that subscribe to it. In Pulsar, the topic identifies the device. The message carries the measurement and the time it was taken. That matters when several devices report the same kind of measurement or when a reading arrives later than expected.
+
+The browser follows the stream over a WebSocket connection and puts points on the corresponding chart. A separate listener in the ground stack uses Telegraf to write those readings to InfluxDB, a time-series database. Grafana can query the stored history. Because both paths use the same device, field, and measurement time, a reviewer can look up a point after the live display has moved on.
 
 ## An Observed Replay
 
@@ -42,4 +46,6 @@ The demo shows the rise in temperature, a deliberate pause in publishing, and th
 
 ## What the Operator Can Inspect
 
-The dashboard groups charts by device and measurement. The fleet view shows reported device health, and the raw view lets the operator inspect the message behind a point. Preserving the original measurement timestamp makes the reading trace useful: a chart value can be checked against the device’s message even when several readings arrive close together.
+The dashboard groups charts by device and measurement. The fleet view shows what devices report about their own status. The raw view lets the operator inspect the actual message behind a chart point.
+
+For a flat trace, the timing is part of the meaning. Several newly timestamped readings at the same value can indicate that the measurement is stable. If the latest timestamp stays the same, the view may simply be holding an old point while messages are absent. In the replay, pausing the stream illustrates the second case. The archive comparison checks that one identified reading made it through both paths in the tested setup.

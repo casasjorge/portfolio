@@ -8,13 +8,13 @@
     "early-work"
   ],
   "heroImage": "/projects/asteroid-orbit-determination/hero.jpg",
-  "shortDescription": "Our team reduced CCD observations of asteroid 1991 PM5 and estimated its heliocentric orbit using the Method of Gauss.",
+  "shortDescription": "Our team used telescope images to follow asteroid 1991 PM5 and estimate its path around the Sun.",
   "openingSummary": {
-    "problem": "How can a sparse set of asteroid observations support a defensible orbit?",
-    "role": "Member of a three-student observing and analysis team; report coauthored with P. Li and A. Zhuang.",
-    "method": "Calibrated CCD images, reduced reference-star astrometry, and applied an iterative Gauss method.",
-    "result": "Produced a heliocentric orbit estimate and compared it with JPL Horizons.",
-    "status": "Completed 2018 student study; orbit and uncertainty estimates are conditional on the observing arc and model assumptions."
+    "problem": "How much can a short series of telescope images tell us about an asteroid's orbit?",
+    "role": "Observed and analyzed the asteroid with P. Li and A. Zhuang. We coauthored the report.",
+    "method": "Corrected the images, mapped the asteroid against known stars, and used the timed positions to estimate its orbit.",
+    "result": "Estimated a path around the Sun and compared it with the orbit in JPL Horizons.",
+    "status": "Completed 2018 student study. The uncertainty estimate reflects the observing period and assumed measurement errors."
   },
   "mediaModes": {
     "/projects/asteroid-orbit-determination/IMG_4621.jpg": "portrait",
@@ -40,15 +40,21 @@
   "draft": false,
 }
 
-During the Summer Science Program, I worked with P. Li and A. Zhuang on a five-week observing and analysis project. Our initial 90-second exposures through a visual filter left the asteroid too faint in the reduced frames. We switched to 120-second exposures through a clear filter to improve the usable signal. That choice affected the quality of the inputs to the orbit fit before any orbital model was applied.
+A near-Earth asteroid can look like another faint point in a telescope image. Its motion is the clue. Across exposures, it shifts against the background stars. Each position gives a direction from the telescope at a known time, while the asteroid's distance and speed have to be inferred from a sequence of observations.
+
+During the Summer Science Program, I worked with P. Li and A. Zhuang to estimate the orbit of asteroid 1991 PM5 over a five-week observing and analysis project. The first challenge was getting a usable position in the images. Our initial 90-second exposures through a visual filter left the asteroid too faint in the processed frames. We switched to 120-second exposures through a clear filter to collect more light for the position measurement.
 
 ## From CCD Frames to Sky Coordinates
 
-We corrected the CCD frames for bias, dark current, and field response, then measured the asteroid and reference-star centroids. The reference stars defined a plate solution that converted detector coordinates to right ascension and declination. The recorded observation times and Earth–Sun geometry supplied the observer position for each line of sight. Image calibration, centroid uncertainty, and time handling therefore contributed at different stages of the reduction.
+A CCD camera records where light lands on a grid of pixels. The image also carries a background signal from the detector and an uneven response across its surface. We corrected for those effects before estimating the center of the asteroid's image and the centers of nearby reference stars.
+
+The reference stars supplied a map. Their catalog positions let us turn an object's pixel coordinates into right ascension and declination, the two coordinates used to locate it on the sky. Astronomers call that mapping a plate solution. We paired each measured direction with its observation time, which let us account for where Earth was in its orbit when we took the image.
 
 ![The observing team at the telescope](/projects/asteroid-orbit-determination/IMG_4621.jpg)
 *At the telescope during the Summer Science Program observing campaign.*
 
 ## Orbit Estimate and Uncertainty
 
-We used observation triplets to initialize the iterative Method of Gauss, obtained a heliocentric position and velocity, and converted the state into orbital elements. The analysis accounted for light travel time and compared the result with JPL Horizons. We perturbed the measured inputs in a Monte Carlo analysis to examine how the adopted measurement uncertainty propagated to the elements. That dispersion is conditional on the error model and the short observing arc. Catalog or timing systematics may survive even when the numerical estimate is stable.
+The Method of Gauss uses three timed lines of sight and the observer's changing position to estimate where an object is and how it is moving. We used it to obtain the asteroid's position and velocity relative to the Sun, then expressed that motion in terms of the orbit's size, shape, and orientation. Our calculation accounted for the time light takes to reach the telescope, and we compared the resulting orbit with the one in JPL Horizons.
+
+Several small uncertainties can accumulate from image to orbit. We examined that by repeatedly varying the measured inputs within the assumed errors and recomputing the orbital elements. The spread shows how sensitive the fit is to those errors over a short period of observation. Systematic shifts, such as a shared timing or catalog error, can affect the estimate in ways that this exercise captures only if those shifts are included in the model.

@@ -39,17 +39,21 @@
   "draft": false,
 }
 
-I set up a small UniFi lab network for experimental devices, shared services, and day-to-day connectivity. The purpose was to make it clear which systems needed to communicate, how administration differed from ordinary use, and how to maintain the lab remotely.
+A home lab often starts as a few devices on the same network. Once it also hosts services and shares equipment with ordinary household devices, it becomes harder to tell which connections are intentional. I built a small UniFi network around the jobs those devices needed to do. My goal was to support experiments and remote maintenance while keeping day-to-day connectivity predictable.
 
 ## Network Roles and Service Access
 
-I grouped devices by role and used VLANs to separate their local traffic. I treated routing policy as a separate design decision. A device can share a logical segment with its peers while needing access to only a small set of services elsewhere. Documenting those service dependencies gives me a practical way to review the network as experimental devices are added or removed.
+A VLAN creates a separate logical network on shared switching equipment. I used VLANs to group devices by role. Routing rules then governed which groups could reach one another and for what purpose. An experimental device might need to send a reading to a shared service, for example, while a laptop used for maintenance needs a different kind of access.
+
+I documented those relationships by service. If I add a project, I can start by asking where its data needs to go and who needs to access it. The answer tells me whether the existing network arrangement already supports it and where a new dependency would appear.
 
 ![Conceptual network map separating lab devices, shared services, and administration](/projects/home-lab-networking/network-roles.webp)
 *Logical roles in the lab. The diagram shows service relationships without identifying the live network.*
 
 ## Remote Operation and Maintenance
 
-I used a VPN for remote monitoring and administration. Local connectivity, reachability over the VPN, and the availability of a particular service are separate conditions. For example, if a lab device is reachable but its dashboard shows no new readings, device reachability establishes only part of the path. I can then check whether the publishing process is running, whether the service receives the data, and whether the view is reading from the correct source. That sequence gives each check a specific question to answer.
+I used a VPN as the entry point for remote monitoring and administration. From outside the lab, a working connection establishes that I can reach the network. A device answering on it establishes that the device is reachable. An application can still have a problem of its own.
+
+Suppose a lab device responds and its dashboard shows no new readings. I can follow the data from the device's publishing process to the receiving service and then to the dashboard's data source. This narrows the problem to a stage in the path and keeps me from changing the network when the missing link is further up the stack.
 
 *Header image: generated concept render of rack-mounted networking equipment.*

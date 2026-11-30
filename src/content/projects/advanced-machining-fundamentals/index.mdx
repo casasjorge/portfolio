@@ -12,10 +12,10 @@
   "heroImage": "/projects/advanced-machining-fundamentals/lecture-pages/page-001.png",
   "heroImageMode": "technical-diagram",
   "openingSummary": {
-    "problem": "Keep a teaching shop usable across legacy and modern machine controls, tooling, and student workflows.",
+    "problem": "Keep a teaching shop useful for students working across older and newer machines.",
     "role": "Lead Machinist and CNC Programmer, Columbia Mechanical Engineering Teaching Lab.",
-    "method": "Recommissioned equipment, supported Tormach retrofits, adapted a CAM post for Anilam controls, and developed technical training.",
-    "result": "Documented work spans machine restoration, legacy CAM enablement, tooling records, and a published machining curriculum.",
+    "method": "Worked on equipment restoration, adapted software for older mill controllers, and developed machining instruction.",
+    "result": "The work produced machine and tooling records, a programming workflow for the Fryer mills, and a published lecture series.",
     "status": "Teaching lab role, 2023–2025. The lecture series is available as a separate Writing entry."
   },
   "mediaModes": {
@@ -53,15 +53,19 @@
   "draft": false,
 }
 
-As Lead Machinist and CNC Programmer in Columbia's Mechanical Engineering Teaching Lab, I worked across machine restoration, CAM programming, tooling, and student instruction. I worked on recommissioning a Fadal VMC15 and on Tormach mill retrofits involving probing, tool handling, and coolant. I also digitized tooling records and wrote shop procedures so that setup could be taught and repeated across machines.
+In a teaching shop, two students can start with the same part drawing and face different constraints depending on which machine is available. A mill's controller, tools, and setup all affect how a design can be made. Keeping that shop useful means maintaining the equipment and helping students understand the choices behind a program.
+
+As Lead Machinist and CNC Programmer in Columbia's Mechanical Engineering Teaching Lab, I worked on recommissioning a Fadal VMC15 and retrofitting Tormach mills with improvements to probing, tool handling, and coolant. I digitized tooling records and wrote shop procedures so students could learn a setup and repeat it across machines. I also developed a lecture series around the same decisions students faced on the shop floor.
 
 ## CAM for Legacy Controls
 
-I adapted a CAM post-processor for the Anilam controls on the Fryer mills. The post connects a CAM toolpath with a program the control can interpret. That translation matters in a teaching shop because a familiar CAM workflow still has to produce code appropriate to the specific mill and its controller.
+Computer-aided manufacturing software, or CAM, plans where a cutting tool should move. The machine's controller reads a program in its own dialect. A post-processor translates the planned motion into that program. A curve that looks correct on screen, for example, still needs to be expressed in a way the controller interprets as the intended arc.
+
+I adapted a post-processor for the Anilam controls on the Fryer mills. This connected the students' CAM workflow to equipment the lab already had. It also made the translation explicit enough to teach where toolpath planning ends and machine-specific programming begins.
 
 ## Repairing a Legacy Bandsaw
 
-I redesigned a radial-bearing guide block for an existing bandsaw. The repair problem was local: the replacement had to support the blade and fit the existing machine interface. I worked from the guide’s mounting relationship and the blade’s path to determine where the bearing support belonged. Those constraints matter together because a replacement that bolts in still has to guide the blade through the cut.
+As the blade of a bandsaw passes through the work, guides help keep it from drifting or twisting. On the legacy saw, I redesigned the block that holds the guide bearings. I started from the blade path and the mounting points already fixed by the machine. The challenge was to fit the existing assembly while putting that support where the blade needed it.
 
 The guide is a useful example of repair-driven machining. The existing machine establishes the interfaces, so the design work starts by deciding what geometry must be preserved and what can change with the replacement.
 
@@ -70,11 +74,11 @@ The guide is a useful example of repair-driven machining. The existing machine e
 
 ## Fundamentals of Advanced Machining
 
-I designed a lecture series to teach how to derive a starting point for a machining operation from the material, tool, engagement, and machine capability. Spindle speed, tooth count, and feed per tooth determine the programmed feed. Radial engagement affects the chip thickness the cutting edge sees, so changes in engagement can change tool load even when the commanded feed per tooth stays constant. I use these relationships to connect the toolpath back to the assumptions in a feeds-and-speeds table.
+I designed a lecture series to give students a way to choose and defend a starting point for a cut. One example is how much of the cutter touches the material. A pass that engages only the edge of the tool can produce a thinner chip than a pass across its full width, even at the same programmed feed per tooth. Understanding that relationship helps a student tell when a table's recommended setting applies to the cut they are about to make.
 
 ## Power, Torque, and Duty Cycle
 
-The curriculum uses $v_f = nzf_z$ to connect feed rate to spindle speed and chip load, and $P = \tau\omega$ to relate spindle power to torque at a given speed. A cut that fits within a machine's headline power rating can still exceed the torque available at the selected speed. I also distinguish the instantaneous demand of a cut from the duty-cycle and thermal limits that govern sustained operation. This gives students a way to compare strategies on the machine they actually have.
+Power describes how fast the spindle can do work. Torque describes its ability to turn against resistance, and the torque available changes with speed. A machine's headline power rating alone can therefore be a poor guide to what it can sustain at the chosen speed. I used simple relationships between speed, feed, power, and torque to help students compare cuts on the machines they could actually use. The lecture also distinguishes a brief peak in demand from what the spindle can sustain over a long cut.
 
 ## Observation and Adjustment
 
