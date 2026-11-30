@@ -9,6 +9,7 @@ export interface Writing {
   status: 'published' | 'in-progress' | 'preprint';
   relatedProjects?: string[];
   links: {
+    article?: string;
     pdf?: string;
     arxiv?: string;
     doi?: string;

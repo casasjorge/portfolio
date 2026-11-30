@@ -246,6 +246,11 @@ export default function ProjectDetailClient({
                     >
                       <p className="font-semibold mb-2 text-sm md:text-base">{writing.title}</p>
                       <div className="flex flex-wrap gap-2">
+                        {writing.links.article && (
+                          <Link href={writing.links.article} className={uiButtonStyles.primarySm}>
+                            Read Article
+                          </Link>
+                        )}
                         {pdfHref && (
                           <>
                             <a

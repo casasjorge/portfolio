@@ -15,7 +15,10 @@
     "role": "Designed and maintained the lab network.",
     "method": "Used UniFi, VLAN separation, explicit routing policy, and VPN-based remote access.",
     "result": "Implemented separate network roles for experimental devices, shared services, and administration.",
-    "status": "Personal infrastructure project. Header image is an illustrative render."
+    "status": "Personal infrastructure project. The header render and network diagram are illustrative."
+  },
+  "mediaModes": {
+    "/projects/home-lab-networking/network-roles.webp": "full-width-evidence"
   },
   "technologies": [
     "UniFi OS",
@@ -33,7 +36,7 @@
     "start": "2023-01",
     "end": "2026-02"
   },
-  "draft": true,
+  "draft": false,
 }
 
 I set up a small UniFi lab network for experimental devices, shared services, and day-to-day connectivity. The purpose was to make it clear which systems needed to communicate, how administration differed from ordinary use, and how to maintain the lab remotely.
@@ -42,8 +45,11 @@ I set up a small UniFi lab network for experimental devices, shared services, an
 
 I grouped devices by role and used VLANs to separate their local traffic. I treated routing policy as a separate design decision. A device can share a logical segment with its peers while needing access to only a small set of services elsewhere. Documenting those service dependencies gives me a practical way to review the network as experimental devices are added or removed.
 
+![Conceptual network map separating lab devices, shared services, and administration](/projects/home-lab-networking/network-roles.webp)
+*Logical roles in the lab. The diagram shows service relationships without identifying the live network.*
+
 ## Remote Operation and Maintenance
 
-I used a VPN for remote monitoring and administration. Local connectivity, reachability over the VPN, and the availability of a particular service are separate conditions. Keeping those distinctions visible helps narrow down an outage and makes routine maintenance easier to reason about. This case study describes the architecture and its operating constraints. It does not establish measured availability or a security certification.
+I used a VPN for remote monitoring and administration. Local connectivity, reachability over the VPN, and the availability of a particular service are separate conditions. For example, if a lab device is reachable but its dashboard shows no new readings, device reachability establishes only part of the path. I can then check whether the publishing process is running, whether the service receives the data, and whether the view is reading from the correct source. That sequence gives each check a specific question to answer.
 
 *Header image: generated concept render of rack-mounted networking equipment.*

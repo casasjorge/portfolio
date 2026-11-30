@@ -1,0 +1,33 @@
+export const project = {
+  "title": "Robotic TIG Workcell",
+  "shortDescription": "I integrated a cobot, torch mount, workholding, and CAM postprocessor for repeatable TIG welding paths.",
+  "heroImage": "/projects/robotic-tig-workcell/workcell-schematic.webp",
+  "heroImageMode": "technical-diagram",
+  "tags": ["manufacturing", "robotics", "welding", "cam", "workholding"],
+  "openingSummary": {
+    "problem": "Bring a robotic torch to repeatable joints across parts that need different orientations and setups.",
+    "role": "Worked on procurement, mechanical integration, fixture design, and robot programming.",
+    "method": "Integrated a Universal Robots cobot and commercial TIG torch, developed a custom mount and fixtures, and adapted the CAM output for the robot.",
+    "result": "Developed the mechanical and programming interfaces needed to work from the joint geometry to a programmed torch path.",
+    "status": "Workcell integration case study. The hero is a conceptual diagram."
+  },
+  "gallery": [],
+  "technologies": ["Universal Robots", "TIG Welding", "Fusion 360", "Fixture Design", "CAM Post-processing"],
+  "links": {},
+  "dates": { "start": "2025-05", "end": "Present" },
+  "draft": false,
+}
+
+I worked on a collaborative robot cell for repetitive, high-mix TIG welding. The challenge was to preserve the relationship between the programmed path and the physical joint as parts and orientations changed. A workable cell needed the robot, torch, fixture, and CAM output to share a consistent geometric reference.
+
+## The Torch, the Joint, and the Fixture
+
+I developed a custom mount for a commercial torch and designed workholding in Fusion. The mount defines the torch’s position relative to the robot wrist. The fixture locates the joint relative to the workpiece reference. For a part that needs more than one orientation, I considered how each setup changes torch access and the clearance around the part. A path can be geometrically correct in CAM and still be impractical once the fixture, mount, and workpiece occupy the same space.
+
+## From Toolpath to Robot Program
+
+I developed a custom postprocessor to carry multi-orientation CAM paths into the robot program. Each programmed pass depends on the torch orientation and the part reference used for that setup. This let me work through the relationship between path geometry and physical access while keeping the location of the joint explicit.
+
+## What Still Needs Measuring
+
+I treated weld inspection and cell throughput as separate questions from whether the robot can execute a path. Inspection depends on the finished joint. Throughput also includes loading, setup, and changeover. I evaluated seam localization as a possible extension to the cell.

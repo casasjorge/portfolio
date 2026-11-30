@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { Writing } from '@/lib/writing';
 import { staggerItem } from '@/lib/animations';
 import { uiButtonStyles, uiLinkStyles } from '@/lib/ui';
@@ -28,11 +29,10 @@ function formatProjectLabel(slug: string): string {
 
 export function WritingCard({ writing }: { writing: Writing }) {
   const hasPdf = typeof writing.links.pdf === 'string' && writing.links.pdf.trim().length > 0;
-  const hasLinks = Object.values(writing.links).some(
-    (v) => typeof v === 'string' && v.trim().length > 0
-  );
+  const { article, arxiv, doi, external } = writing.links;
+  const hasSecondaryLinks = Boolean(arxiv || doi || external);
   const relatedProjects = (writing.relatedProjects || []).filter((slug) => slug.trim().length > 0);
-  const hasPrimaryActions = hasPdf || relatedProjects.length > 0;
+  const hasPrimaryActions = hasPdf || article || relatedProjects.length > 0;
   const compactPrimaryActionClass = 'w-full min-w-0 justify-center sm:w-auto';
   const mobileFullRowActionClass = 'col-span-2 w-full min-w-0 justify-center sm:col-auto sm:w-auto';
 
@@ -74,6 +74,14 @@ export function WritingCard({ writing }: { writing: Writing }) {
       {hasPrimaryActions && (
         <div className="mt-4">
           <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+            {article && (
+              <Link
+                href={article}
+                className={`${uiButtonStyles.writingPrimary} ${mobileFullRowActionClass}`}
+              >
+                Read Article
+              </Link>
+            )}
             {hasPdf && (
               <>
                 <a
@@ -106,7 +114,7 @@ export function WritingCard({ writing }: { writing: Writing }) {
         </div>
       )}
 
-      {hasLinks && (
+      {hasSecondaryLinks && (
         <div className="flex flex-wrap gap-3 mt-3">
           {writing.links.arxiv && (
             <a

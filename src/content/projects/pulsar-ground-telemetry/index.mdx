@@ -1,0 +1,45 @@
+export const project = {
+  "title": "Pulsar Ground Telemetry & Operator Dashboard",
+  "shortDescription": "I built a ground-side stack that plots incoming device readings in the browser and stores the same data for later analysis.",
+  "heroImage": "/projects/pulsar-ground-telemetry/dashboard.webp",
+  "heroImageMode": "technical-diagram",
+  "tags": ["systems-engineering", "infrastructure", "telemetry", "data-analysis"],
+  "openingSummary": {
+    "problem": "Operators need to see what a device is reporting during a run and find the same reading afterward.",
+    "role": "Developed the ground ingestion stack and the browser dashboard.",
+    "method": "Routed timestamped MQTT readings to a live chart and a separate history subscriber.",
+    "result": "A local synthetic replay traces a 24.8 °C reading from demo-01 through the operator view and into stored history.",
+    "status": "The published replay uses an isolated broker and SQLite archive. The ground stack uses Telegraf, InfluxDB, and Grafana."
+  },
+  "mediaModes": {
+    "/projects/pulsar-ground-telemetry/reading-trace.webp": "full-width-evidence"
+  },
+  "gallery": [],
+  "videoDemo": "/projects/pulsar-ground-telemetry/synthetic-replay.mp4",
+  "technologies": ["MQTT", "React", "TypeScript", "Mosquitto", "Telegraf", "InfluxDB", "Grafana"],
+  "links": {
+    "github": "https://github.com/casasjorge/pulsar-ui",
+    "documentation": "https://github.com/casasjorge/pulsar-core"
+  },
+  "dates": { "start": "2026-10", "end": "Present" },
+  "draft": false,
+}
+
+During a test, an operator needs to know which device is reporting, how the signal is changing, and when the latest reading arrived. After the run, the same reading needs to be retrievable by device, timestamp, and measurement. I worked on both sides of that problem: the ground-side ingestion stack and the web interface that turns incoming messages into an operator view.
+
+## One Reading, Two Paths
+
+A message carries a device identifier in its MQTT topic and a timestamp and measured fields in its payload. The dashboard subscribes over WebSockets and adds numeric values to a buffer for each device and metric. In the ground stack, a separate subscriber extracts those same fields with Telegraf and writes them to InfluxDB. Grafana queries the stored series. This arrangement gives a reviewer a record they can use after the browser display has moved on.
+
+## An Observed Replay
+
+I replayed a synthetic temperature series into a local broker with the actual Pulsar dashboard connected. A separate subscriber archived the readings in SQLite. The trace below follows one 24.8 °C sample from demo-01 and shows how its identity and value carry through the operator view to the archive.
+
+![Pulsar synthetic reading traced from the MQTT message to the dashboard and local archive](/projects/pulsar-ground-telemetry/reading-trace.webp)
+*Synthetic telemetry from the local replay. The callouts identify one device, field, timestamp, and value.*
+
+The demo shows the rise in temperature, a deliberate pause in publishing, and the readings that appear when publishing resumes. The final frame shows the matching archive query. The chart footage is sampled at one frame per second.
+
+## What the Operator Can Inspect
+
+The dashboard groups charts by device and measurement. The fleet view shows reported device health, and the raw view lets the operator inspect the message behind a point. Preserving the original measurement timestamp makes the reading trace useful: a chart value can be checked against the device’s message even when several readings arrive close together.

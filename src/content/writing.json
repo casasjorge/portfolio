@@ -1,6 +1,18 @@
 {
   "writings": [
     {
+      "id": "slingshot-thresholds",
+      "slug": "slingshot-thresholds",
+      "title": "Measuring Gravity Assists Across Many Encounters",
+      "type": "technical",
+      "abstract": "How I shifted from plotting exceptional slingshot trajectories to measuring the effective width of encounters above a given energy-gain threshold.",
+      "date": "2026-11-30",
+      "tags": ["orbital-dynamics", "numerical-methods", "research-methods"],
+      "status": "published",
+      "links": { "article": "/writing/slingshot-thresholds/" },
+      "relatedProjects": ["three-body-gravitational-slingshots"]
+    },
+    {
       "id": "three-body-slingshot-paper",
       "slug": "three-body-slingshot-paper",
       "title": "Gravitational Slingshot Dynamics in Three-Body Systems",

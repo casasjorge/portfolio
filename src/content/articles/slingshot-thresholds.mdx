@@ -1,0 +1,19 @@
+A trajectory can show how an exchange of energy happens. In my work on gravity assists in eccentric binaries with Dr. David Kipping, I also wanted to know how large a range of incoming encounters could produce a specified gain. That required defining the energy measurement, the set of initial conditions, and the control before comparing results.
+
+## Put the Gain in a Common Frame
+
+I measured the change in specific orbital energy of the incoming test particle in the binary center-of-mass frame. A flyby can rotate a velocity vector sharply while producing a modest change in its magnitude. Using the energy change in one common frame let me compare the binary with isolated moving-star and moving-companion controls using the same quantity.
+
+## Measure an Effective Width
+
+The experiment samples incoming directions, binary phases, and signed impact parameters. At a fixed incoming speed, I take the sampled span of impact parameters and multiply by the fraction of trials that both escape and exceed the chosen energy threshold. Dividing the resulting planar width by the binary semimajor axis puts it on a dimensionless scale.
+
+The width answers what share of the sampled range contributes to a given outcome under the chosen arrival distribution. Its value depends on the threshold and on the finite domain over which I can follow incoming and outgoing trajectories.
+
+## What Changing the Threshold Revealed
+
+At the lower incoming speed, the binary comparison with the moving star improved at the stronger threshold. At the weaker threshold the estimated difference had the opposite sign and the interval included zero. Looking at both thresholds shows why the choice of what counts as a strong assist matters for interpreting the comparison.
+
+![Qualitative summary of the lower-speed comparison at two gain thresholds](/writing/slingshot-thresholds/threshold-comparison.webp)
+
+The fixed 8,192-trajectory study also tested sensitivity to the integration boundary and the span of impact parameters. I continued the same trajectories for the boundary comparison to preserve their sampled phases and used unresolved trajectories to bound the effective width. Two targeted precision checks failed, and the tested domains did not establish global equivalence under the prespecified tolerance. The result is provisional and specific to the planar experiment.
