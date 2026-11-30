@@ -8,12 +8,13 @@
     "research"
   ],
   "heroImage": "/projects/three-body-gravitational-slingshots/hero.jpg",
+  "shortDescription": "I model gravity assists in eccentric binaries and compare energy-gain outcomes against isolated moving-body controls.",
   "openingSummary": {
-    "problem": "How do close-in three-body encounters change the energy limits of a gravity assist?",
-    "role": "Developed the analytical and numerical framework with PI Dr. David Kipping.",
-    "method": "Derived two-body bounds and simulated 24,000 filtered three-body trajectories.",
-    "result": "Simulations exceed the planet-only bound while remaining below the stellar two-body ceiling.",
-    "status": "Ongoing research; results are analytical and simulated, not flight measurements."
+    "problem": "How does an eccentric binary change the range of encounters that produce a specified energy gain?",
+    "role": "Developed the numerical framework with Dr. David Kipping.",
+    "method": "Propagated a fixed sample of 8,192 planar trajectories and compared effective widths against isolated moving-body controls.",
+    "result": "The binary's advantage depended on the incoming speed, energy threshold, and control.",
+    "status": "Provisional numerical result. Sensitivity to integration boundaries and trajectory precision remains part of the comparison."
   },
   "mediaModes": {
     "/projects/three-body-gravitational-slingshots/best_candidate.png": "technical-diagram",
@@ -24,7 +25,6 @@
   },
   "gallery": [
     "/projects/three-body-gravitational-slingshots/best_candidate.png",
-    "/projects/three-body-gravitational-slingshots/trajectory_tracks_planet.png",
     "/projects/three-body-gravitational-slingshots/velocity_phase_space.png",
     "/projects/three-body-gravitational-slingshots/energy_cdf.png",
     "/projects/three-body-gravitational-slingshots/parameter_correlations.png"
@@ -51,109 +51,19 @@
   "draft": false,
 }
 
-This project explores gravitational slingshot dynamics beyond the classical two-body approximation by modeling hyperbolic flybys in full three-body systems. With my PI, Dr. David Kipping, I developed an analytical and numerical framework for energy ceilings in close-in systems: we derived two-body kinematic limits and geometric vector plateaus, and I built an integrator to test trajectories in a deep stellar potential.
+I study gravitational assists in eccentric binaries with Dr. David Kipping. The comparison asks how much of the incoming phase space leads to escape above an energy threshold, and how that range changes when the encounter is reduced to a single moving body.
 
-The results show that while no trajectory exceeds the stellar two-body energy ceiling, three-body dynamics can amplify energy gains far beyond classical planet-only bounds through structured angular momentum exchange consistent with conservation of the Jacobi constant. This project demonstrates rigorous theoretical derivation, invariant-based diagnostics, and large-scale numerical validation to uncover efficiency frontiers in multi-body orbital systems.
+## Model and Comparison
 
-## Analytical Foundations
-**Insight:** Hyperbolic Scattering and Energy Ceilings
+I treat the incoming object as a test particle and compare its change in specific orbital energy in the binary center-of-mass frame. In the isolated scattering problem, the incoming and outgoing asymptotic speeds match in the scatterer's rest frame. In the binary frame, a deflection can change the particle’s energy. The frame and metric matter because a large deflection or a large velocity-vector change can accompany a modest energy gain.
 
-At the core of the project is a closed-form solution to two-body hyperbolic scattering. In the rest frame of a gravitating body, the asymptotic velocity magnitude is conserved:
+The experiment samples incoming directions, binary phases, and signed impact parameters. I compare the binary with isolated moving-star and moving-companion controls. For each incoming speed and energy-gain threshold, I estimate an effective planar width by weighting the sampled range of impact parameters by the fraction of trajectories that escape and exceed the threshold. Normalizing that width by the binary semimajor axis makes the comparisons explicit. Its interpretation remains tied to the chosen incoming distribution and finite integration domain.
 
-$$
-|\mathbf{v}_{\infty}^{(+)}|
-=
-|\mathbf{v}_{\infty}^{(-)}|
-=
-v_{\infty}
-$$
+![Exploratory trajectory tracks in the companion frame](/projects/three-body-gravitational-slingshots/trajectory_tracks_planet.png)
+*Exploratory tracks shown in the companion frame. The controlled comparison uses specific energy measured in the binary center-of-mass frame.*
 
-The encounter only rotates the velocity vector by a deflection angle
+## Numerical Sensitivity and Provisional Result
 
-$$
-\theta
-=
-2 \arctan\!\left(
-\frac{\mu}{b v_{\infty}^2}
-\right)
-$$
+In a fixed study of 8,192 trajectories, I tested sensitivity to the integration boundary and to the sampled range of impact parameters. For the boundary comparison, I continued the same trajectories to preserve the sampled binary phases. Unresolved trajectories contributed bounds on the estimated width. Selected trajectories also received tighter numerical checks to assess whether their inferred gains were stable.
 
-where $\mu$ is the standard gravitational parameter and $b$ is the impact parameter.
-
-Transforming back to the inertial frame yields a strict kinematic ceiling for an unpowered gravity assist:
-
-$$
-\Delta V_{\max}
-=
-2 v_{\infty}
-$$
-
-This is the true kinematic ceiling and establishes the fundamental single-encounter speed gain limit, independent of numerical simulation.
-
-![The Inspiration](/projects/three-body-gravitational-slingshots/best_candidate.png)
-
-## Numerical Engine
-**Insight:** Large-Scale Three-Body Monte Carlo Simulation
-
-To explore behavior beyond idealized two-body theory, I built a high-fidelity three-body integrator modeling a star and planet-particle system. Over 24,000 trajectories were simulated using adaptive integration, randomized initial conditions, and strict physical filtering (unbound states, stellar clearance constraints, planetary encounter thresholds).
-
-For each trajectory, I tracked:
-
-- Star-centric specific orbital energy
-- Planet-relative hyperbolic excess velocity
-- Angular momentum evolution
-- Velocity vector change magnitude
-
-![The Approach](/projects/three-body-gravitational-slingshots/trajectory_tracks_planet.png)
-
-## Energy Efficiency Frontiers
-**Insight:** Scalar Speed vs. Vector Rotation Limits
-
-Two distinct ceilings emerge:
-
-**Scalar speed gain ceiling**
-
-$$
-\eta_{\text{speed}} = \frac{\Delta V}{v_{\infty,\mathrm{p}}} \leq 1
-$$
-
-**Vector change plateau**
-
-$$
-\eta_{\text{vector}} = \frac{|\Delta \mathbf{V}|}{2\sqrt{2}\,v_{\infty,\mathrm{p}}}
-$$
-
-The first represents a physically meaningful energy frontier.
-The second reflects a purely geometric upper bound in Euclidean velocity space.
-
-In close-in hot Jupiter systems, trajectories frequently approach the scalar ceiling and cluster near vector-efficiency plateaus, revealing near-optimal angular deflection geometries.
-
-![Key Results](/projects/three-body-gravitational-slingshots/velocity_phase_space.png)
-
-## Breaking the Planet-Only Ceiling
-**Insight:** Three-Body Amplification in a Deep Stellar Potential
-
-Classical gravity assist analysis assumes the planet dominates locally. In a close-in system, this assumption fails: the stellar potential remains strong throughout the encounter.
-
-Simulations demonstrate that three-body trajectories exceed the planet-only two-body energy ceiling by over two orders of magnitude, yet remain strictly below the stellar two-body bound.
-
-The planet does not supply energy directly; rather, it acts as a geometric lever that redirects trajectories inside a deep stellar potential well, unlocking kinetic energy otherwise inaccessible in a purely two-body framework.
-
-## Invariant Diagnostics
-**Insight:** Energy & Angular Momentum Coupling via Jacobi Constant
-
-To check physical consistency, results were analyzed in the Circular Restricted Three-Body Problem (CR3BP). In the standard nondimensional rotating-frame convention, the Jacobi constant is:
-
-$$
-C = 2\Omega - \left(\dot{x}^{\,2} + \dot{y}^{\,2}\right)
-$$
-
-Here, $\Omega$ is the CR3BP pseudo-potential and the velocity components are measured in the rotating frame. In the circular restricted problem, inertial specific-energy changes are related to changes in the $z$-component of specific angular momentum by:
-
-$$
-\Delta\mathcal{E} = n\,\Delta L_z
-$$
-
-where $n$ is the orbital angular rate of the rotating frame. Monte Carlo results show this energy-angular-momentum correlation: large energy boosts accompany large changes in angular momentum due to planetary torque.
-
-This confirms that observed amplification arises from structured three-body dynamics rather than numerical artifacts.
+The comparisons depended on the threshold and the control. At the lower incoming speed, the comparison with the moving star was more favorable to the binary at the stronger-gain threshold. At the weaker threshold, the estimated difference had the opposite sign and its interval included zero. The study did not establish global equivalence across the tested boundaries and impact domains under the prespecified tolerance, and two targeted trajectory precision checks failed. The current result therefore supports a threshold-dependent comparison for the specified planar experiment.

@@ -8,6 +8,7 @@
     "early-work"
   ],
   "heroImage": "/projects/asteroid-orbit-determination/hero.jpg",
+  "shortDescription": "Our team reduced CCD observations of asteroid 1991 PM5 and estimated its heliocentric orbit using the Method of Gauss.",
   "openingSummary": {
     "problem": "How can a sparse set of asteroid observations support a defensible orbit?",
     "role": "Member of a three-student observing and analysis team; report coauthored with P. Li and A. Zhuang.",
@@ -19,7 +20,7 @@
     "/projects/asteroid-orbit-determination/IMG_4621.jpg": "portrait",
     "/projects/asteroid-orbit-determination/IMG_4633.jpg": "portrait"
   },
-  "gallery": [],
+  "gallery": ["/projects/asteroid-orbit-determination/IMG_4633.jpg"],
   "technologies": [
     "Python",
     "Astrometry",
@@ -39,32 +40,15 @@
   "draft": false,
 }
 
-During the Summer Science Program in Astrophysics, I worked with P. Li and A. Zhuang on a five-week observing and orbit-determination study of the near-Earth asteroid 1991 PM5. The project began with a practical question: how do three students turn faint CCD images and imperfect observing conditions into a defensible heliocentric orbit?
+During the Summer Science Program, I worked with P. Li and A. Zhuang on a five-week observing and analysis project. Our initial 90-second exposures through a visual filter left the asteroid too faint in the reduced frames. We switched to 120-second exposures through a clear filter to improve the usable signal. That choice affected the quality of the inputs to the orbit fit before any orbital model was applied.
 
-Our team carried the work from telescope setup through image calibration, reference-star plate reduction, asteroid centroiding, and an iterative Gauss-method solution. The result was a coauthored technical report that records the full observation-to-orbit chain, along with comparisons to JPL Horizons and an uncertainty analysis. It was my first sustained encounter with scientific data that could not be separated from its measurement conditions, modeling assumptions, and numerical sensitivity.
+## From CCD Frames to Sky Coordinates
 
-## Adapting the Observation Plan
-**Insight:** Better inference started with changing the data acquisition, not tuning the final model.
+We corrected the CCD frames for bias, dark current, and field response, then measured the asteroid and reference-star centroids. The reference stars defined a plate solution that converted detector coordinates to right ascension and declination. The recorded observation times and Earth–Sun geometry supplied the observer position for each line of sight. Image calibration, centroid uncertainty, and time handling therefore contributed at different stages of the reduction.
 
-We observed with Etscorn Observatory's 355.5 mm C-14 Schmidt-Cassegrain telescope, a 3,911 mm focal length, and a 1024 × 1024 SBIG CCD. Early 90-second visual-filter exposures left the reduced asteroid signal too faint, so the team moved to 120-second clear-filter exposures. That change is a useful reminder that a numerical pipeline cannot recover information the detector never captured.
+![The observing team at the telescope](/projects/asteroid-orbit-determination/IMG_4621.jpg)
+*At the telescope during the Summer Science Program observing campaign.*
 
-![The observing team working at the telescope](/projects/asteroid-orbit-determination/IMG_4621.jpg)
+## Orbit Estimate and Uncertainty
 
-*Observing was a team effort; the report is credited to J. Casas, P. Li, and A. Zhuang.*
-
-## From Pixels to Sky Coordinates
-**Insight:** Centroids only become astrometry after calibration, plate reduction, and careful time handling.
-
-The reduction chain used bias, dark, and flat-field calibration before matching reference stars and locating the asteroid centroid. Plate constants mapped detector coordinates into right ascension and declination, while observation times and Earth-Sun vectors from JPL Horizons supplied the geometry needed by the orbital solver. Each stage introduced its own error source, so image noise, catalogue fit, timing, and model residuals had to remain conceptually distinct.
-
-## Solving for the Orbit
-**Insight:** A Gauss solution is conditional on the selected observations and the conventions used to refine it.
-
-Using three observations at a time, the iterative Method of Gauss produced a heliocentric state estimate that could be converted into classical orbital elements. Light-time correction and subsequent refinement connected the idealized geometry to the measured observing sequence. Comparing different observation triplets and the resulting residuals was as important as reporting one final element set, because a sparse arc does not determine an orbit without sensitivity to measurement and initialization choices.
-
-![Summer Science Program observing work](/projects/asteroid-orbit-determination/IMG_4633.jpg)
-
-## Uncertainty and Evidence Boundary
-**Insight:** A large Monte Carlo sample describes the assumed error model; it does not erase systematic uncertainty.
-
-The project used Monte Carlo perturbations to examine how measurement uncertainty propagated into the recovered orbital elements, then compared the solution with JPL Horizons. The linked coauthored report documents the methods and team authorship. The orbit is an estimate from a sparse observing arc and stated uncertainty model, not an independently confirmed determination.
+We used observation triplets to initialize the iterative Method of Gauss, obtained a heliocentric position and velocity, and converted the state into orbital elements. The analysis accounted for light travel time and compared the result with JPL Horizons. We perturbed the measured inputs in a Monte Carlo analysis to examine how the adopted measurement uncertainty propagated to the elements. That dispersion is conditional on the error model and the short observing arc. Catalog or timing systematics may survive even when the numerical estimate is stable.

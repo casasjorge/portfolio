@@ -8,12 +8,11 @@ export const project = {
     "research"
   ],
   "heroImage": "/projects/astrostatistics-bayesian-modeling/hero.jpg",
+  "shortDescription": "I used regression, Bayesian sampling, and model comparison to evaluate astrophysical inferences from noisy data.",
   "gallery": [
     "/projects/astrostatistics-bayesian-modeling/hero.jpg",
     "/projects/astrostatistics-bayesian-modeling/Fig15_Lab1_HubbleTime_s01_lab_1_hubble_time_jorge_casas_pablo_drake_p01_3ea6a2e471.png",
-    "/projects/astrostatistics-bayesian-modeling/Fig17_Lab1_HubbleTime_s02_the_relationship_between_distance_and_velocity_seems_linear_p01_3341e572d4.png",
     "/projects/astrostatistics-bayesian-modeling/Fig18_Lab2_BrownDwarfMCMC_s01_lab_2_mcmc_jorge_casas_pablo_drake_p01_75327a756e.png",
-    "/projects/astrostatistics-bayesian-modeling/Fig20_Lab2_BrownDwarfMCMC_s01_lab_2_mcmc_jorge_casas_pablo_drake_p03_9a8e03dbc9.png",
     "/projects/astrostatistics-bayesian-modeling/Fig23_Lab3_Transits_s02_the_following_model_was_used_in_the_mcmc_algorithm_to_detren_p01_28cc9c00f6.png",
     "/projects/astrostatistics-bayesian-modeling/Fig26_Lab3_Transits_s03_the_transit_depth_of_0_000117_0_000004_with_respect_to_the_n_p01_290f07afe0.png",
     "/projects/astrostatistics-bayesian-modeling/Fig29_Lab4_RV_ModelSelection_s01_lab_4_model_sel_jorge_casas_pablo_drake_p01_027a223f4b.png",
@@ -40,122 +39,39 @@ export const project = {
   "draft": false,
 }
 
-Integrated Statistical Inference in Observational Astrophysics
-From Cosmological Expansion to Dark Matter Model Discrimination
+In five computational studies, I used regression, Bayesian sampling, and model comparison to determine what astronomical observations can constrain. Each study paired a physical model with a diagnostic suited to a particular failure mode, from poorly identified orbital phases to correlated structure in a light curve.
 
-Across five computationally intensive astrophysics investigations, I developed and validated a unified statistical inference framework spanning cosmology, stellar atmospheres, exoplanet detection, and galactic dynamics. The work integrates weighted regression, full Bayesian inference via custom Markov Chain Monte Carlo (MCMC) samplers, cross-validation protocols, and information-theoretic model comparison (AIC/BIC) to rigorously test competing physical hypotheses against noisy observational data.
+## Model Complexity and Predictive Performance
 
-Rather than applying statistical tools as black-box routines, I derived likelihood functions directly from physical models including Planck radiation laws, transit geometries, Keplerian radial velocity equations, and modified gravitational dynamics. I explicitly validated convergence, posterior structure, and residual behavior, with emphasis on diagnosing model degeneracies, parameter non-convergence, and regimes where data precision is insufficient for robust model discrimination. Synthetic data generation and controlled error scaling were used to estimate the minimum information threshold required for 5-sigma separation in dark matter versus MOND analyses.
+In a course study of Gliese 581, I fitted candidate Keplerian models to radial-velocity observations and examined whether an additional planet improved the model beyond its fit to the original data. I compared models using information criteria and cross-validation, then inspected parameter behavior in the sampled fits. The higher-complexity models did not consistently improve held-out performance in this analysis, and some orbital phases remained poorly constrained. The result concerns the support for the additional component under the study's data and model assumptions.
 
-## Cosmological Parameter Estimation
-**Insight:** Weighted regression plus bootstrap validation provides a reproducible estimate of $H_0$ and propagated cosmological timescales.
+![Gliese 581 model ranking and fold-by-fold validation](/projects/astrostatistics-bayesian-modeling/Fig37_Lab4_RV_ModelSelection_s03_we_will_also_test_the_performance_of_our_models_using_three_p05_993621b6e1.png)
+*Held-out performance across folds tests whether an improvement in fit survives when part of the radial-velocity record is withheld.*
 
-Using Type Ia supernova distance modulus measurements, I re-estimated the Hubble constant via weighted least squares and independently verified the solution through bootstrap resampling. The governing model assumes linear expansion:
+## Data Precision and Galaxy Rotation Curves
 
-$$
-v = H_0 d
-$$
+For the rotation-curve project, I compared disk-plus-halo and modified-gravity models. I used fits and posterior diagnostics to examine how strongly the observations constrained the parameters, then generated synthetic data with scaled uncertainties to test how measurement precision affected the model comparison. This made it possible to separate two questions: whether either model can describe the current observations, and what change in data quality would make the models easier to distinguish. The synthetic study was conditional on the selected models and noise assumptions.
 
-The weighted normal-equation solution was implemented to verify `np.polyfit` outputs analytically. Measurement uncertainties were incorporated explicitly through inverse-variance weighting, and 1000 bootstrap realizations were generated by sampling perturbations from Gaussian error distributions.
+![Galaxy rotation-curve fits under dark matter and MOND models](/projects/astrostatistics-bayesian-modeling/Fig02_DarkMatter_s01_ind_project_dark_matter_jorge_casas_p02_c20c02c1bb.png)
+*Fits to the observed rotation curves. The synthetic study varied the measurement uncertainties separately to see when the candidate models become easier to distinguish.*
 
-The resulting posterior distribution of $H_0^{-1}$ enabled propagation to the Hubble time:
+## Expansion Rate and Hubble Time
 
-$$
-t_H = \frac{1}{H_0}
-$$
+I fit the low-redshift relation $v = H_0 d$ to Type Ia supernova observations with inverse-variance weights. I used resampling to propagate the uncertainty in the expansion rate into the Hubble time $t_H = H_0^{-1}$. The latter is a characteristic timescale. Inferring a cosmological age requires an expansion history.
 
-This yielded an age estimate with statistically consistent uncertainty bounds. Correlation structure between slope and intercept was analyzed via corner plots, ensuring parameter covariance was quantified rather than assumed negligible.
+![Distance–velocity fit for Type Ia supernovae](/projects/astrostatistics-bayesian-modeling/Fig17_Lab1_HubbleTime_s02_the_relationship_between_distance_and_velocity_seems_linear_p01_3341e572d4.png?bg=white)
+*The supernova distance–velocity data used to estimate the local slope.*
 
-![Weighted Hubble regression and uncertainty propagation](/projects/astrostatistics-bayesian-modeling/Fig15_Lab1_HubbleTime_s01_lab_1_hubble_time_jorge_casas_pablo_drake_p01_3ea6a2e471.png)
-*Edwin Hubble (1929) plot of distant galaxies and redshifted recessional velocities.*
+## Brown-Dwarf Temperature Inference
 
-![Distance-velocity linearity diagnostics for Type Ia supernova data](/projects/astrostatistics-bayesian-modeling/Fig17_Lab1_HubbleTime_s02_the_relationship_between_distance_and_velocity_seems_linear_p01_3341e572d4.png?bg=white)
-*Type 1A Supernova sampling offers a more precise approach to measure the distance using these events as “standard candles” for the distance modulus to recalculate the Hubble Constant, $H_{0}.$*
+I fitted a Planck-law spectrum using Markov chain Monte Carlo. Temperature shapes the spectrum, while a fitted normalization scales the predicted flux. I used chain diagnostics and compared temperature priors to assess how strongly the available spectrum constrained those parameters.
 
-## Bayesian Thermal Modeling of Brown Dwarfs
-**Insight:** A custom MCMC implementation of Planck-law fitting exposed posterior sensitivity and validated robust convergence across priors.
+![Brown-dwarf sampling diagnostics for temperature and normalization](/projects/astrostatistics-bayesian-modeling/Fig20_Lab2_BrownDwarfMCMC_s01_lab_2_mcmc_jorge_casas_pablo_drake_p03_9a8e03dbc9.png?bg=white)
+*Diagnostics from the brown-dwarf spectral fit and its temperature and normalization parameters.*
 
-To estimate the effective temperature of cool brown dwarfs, I implemented a custom MCMC sampler to fit the Planck distribution to log-linear spectral flux data. The forward model was derived directly from radiative transfer:
+## Transit Signal Extraction
 
-$$
-B_\lambda(T) = \frac{2hc^2}{\lambda^5}
-\left( e^{\frac{hc}{\lambda k T}} - 1 \right)^{-1}
-$$
+I estimated periodic systematics from the broader light curve and fitted a baseline with a linear drift and two sinusoidal terms. I then checked how residual RMS changed under binning. For independent errors it falls approximately as $N^{-1/2}$, so its behavior provides a check for residual time correlation before interpreting the recovered transit depth.
 
-A Gaussian-error log-likelihood was used:
-
-$$
-\ln \mathcal{L} = -\frac{1}{2} \sum_i
-\frac{(F_i - F_{\text{model},i})^2}{\sigma_i^2}
-$$
-
-I evaluated uniform, log-uniform, and $T^4$-scaled priors to assess posterior sensitivity. Convergence was demonstrated with burn-in diagnostics, walker trace plots, and repeated-initialization robustness checks. Posterior correlation between temperature and scaling parameters was explicitly quantified. Five independent chains converging to statistically consistent medians validated both algorithmic correctness and posterior stability.
-
-![Brown dwarf spectral model fit with Bayesian posterior estimates](/projects/astrostatistics-bayesian-modeling/Fig18_Lab2_BrownDwarfMCMC_s01_lab_2_mcmc_jorge_casas_pablo_drake_p01_75327a756e.png?bg=white)
-*The raw data points come in log-linear space, with the flux in logarithmic scale and the wavelength in a linear scale. Plotting a black-body distribution on this interval and fitting it manually gives us this.*
-
-![MCMC posterior and chain behavior for temperature/scaling parameters](/projects/astrostatistics-bayesian-modeling/Fig20_Lab2_BrownDwarfMCMC_s01_lab_2_mcmc_jorge_casas_pablo_drake_p03_9a8e03dbc9.png?bg=white)
-*The model equation that will calculate the log of the flux parameter with $T_{\text{eff}}$ embedded in the $b$ variable.*
-
-## Transit Signal Extraction and Noise Modeling
-**Insight:** Frequency-guided initialization combined with global Bayesian detrending improves transit depth reliability under correlated systematics.
-
-For exoplanet transit analysis, I built a preprocessing pipeline combining robust outlier rejection (5-point moving median with 3-sigma clipping), periodogram-based frequency initialization, and MCMC detrending. The global flux model included linear drift and thermal oscillations:
-
-$$
-F(t) = a t + b + A_1 \sin(\omega_1 t) + A_2 \sin(\omega_2 t)
-$$
-
-before fitting trapezoidal transit depth. Detrending was performed globally rather than transit-isolated to avoid biasing likelihood structure.
-
-Model adequacy was evaluated using reduced chi-square and RMS-versus-binsize scaling, verifying white-noise behavior through:
-
-$$
-\text{RMS} \propto N^{-1/2}
-$$
-
-Bootstrapped uncertainties were propagated through transit depth estimates, and residual histograms confirmed near-Gaussian error behavior.
-
-![Global detrending model components used before transit fitting](/projects/astrostatistics-bayesian-modeling/Fig24_Lab3_Transits_s02_the_following_model_was_used_in_the_mcmc_algorithm_to_detren_p02_e3bfb02879.png)
-*The following model was used in the MCMC algorithm to detrend the data, using a linear term and an offset to detrend the drift in flux and two sinusoidal terms to detrend the oscillation in flux from heating and cooling of sensors.*
-
-![Recovered transit depth and residual quality diagnostics](/projects/astrostatistics-bayesian-modeling/Fig28_Lab3_Transits_s03_the_transit_depth_of_0_000117_0_000004_with_respect_to_the_n_p03_80b61ce9f8.png)
-*The transit depth of 0.000117 ± 0.000004 with respect to the normalized flux with an uncertainty derived from a bootstrapping method using a normal distribution of errors, which was calculated by minimizing the error in a linear regression through each transit and non-transit regions.*
-
-## Exoplanet Detection Significance Reassessment
-**Insight:** Information criteria and cross-validation showed that added model complexity did not consistently generalize for Gliese 581 g.
-
-I re-evaluated the claimed 4.7-sigma detection of Gliese 581 g using multi-planet radial velocity models and independent validation techniques. Competing models of varying planetary complexity were fit via chi-square minimization and evaluated with AIC, BIC, and 24-fold cross-validation:
-
-$$
-\text{AIC} = 2k - 2\ln \mathcal{L},
-\quad
-\text{BIC} = k \ln n - 2\ln \mathcal{L}
-$$
-
-MCMC validation of best-fit parameters revealed non-convergent phase behavior, signaling parameter degeneracy. Cross-validation indicated that higher-complexity models did not consistently outperform simpler alternatives across folds, reducing support for the originally claimed detection significance.
-
-![Multi-planet radial velocity model comparison baseline fits](/projects/astrostatistics-bayesian-modeling/Fig31_Lab4_RV_ModelSelection_s02_once_the_four_models_have_been_computed_we_calculate_several_p01_6cf8ac0cd0.png)
-*Once the four models have been computed, we calculate several model comparison metrics $\Chi^2$ minimization, AIC, and BIC to obtain a first estimation of the best-fitting model.*
-
-![AIC/BIC-driven model ranking and validation diagnostics](/projects/astrostatistics-bayesian-modeling/Fig37_Lab4_RV_ModelSelection_s03_we_will_also_test_the_performance_of_our_models_using_three_p05_993621b6e1.png)
-*K-folding training allows for the partitioning of data into k equally sized parts and using each fold as a validation set, while the remaining k-1 folds are used to train the model. The 24-fold technique is the most exhaustive and homogeneous.*
-
-## Dark Matter vs. MOND Model Discrimination
-**Insight:** Synthetic error-scaling experiments identified explicit data-quality thresholds required for statistically decisive dark-matter versus MOND separation.
-
-In a comparative study of cold dark matter halo models versus MOND disk dynamics, I fit galaxy rotation curves using chi-square minimization and MCMC validation of parameters including critical acceleration $a_{\text{crit}}$. Model selection used AIC/BIC divergence analysis across galaxies.
-
-To probe discriminative limits, I generated synthetic datasets with progressively reduced uncertainties and evaluated the minimum sample size required for 5-sigma separation between theories. The MOND acceleration law tested was:
-
-$$
-\mu\!\left(\frac{a}{a_{\text{crit}}}\right) a = a_N
-$$
-
-Non-convergence of $a_{\text{crit}}$ in several systems exposed parameter insensitivity under realistic error regimes. By quantifying precision requirements (approximately 12 high-quality points for decisive separation in NGC 3198), this work moved beyond model fitting toward information-limit analysis.
-
-![Dark-matter and MOND rotation-curve fit comparison across galaxies](/projects/astrostatistics-bayesian-modeling/Fig02_DarkMatter_s01_ind_project_dark_matter_jorge_casas_p02_c20c02c1bb.png)
-*Direct comparison of competing gravitational paradigms under observed uncertainties. The disk, halo, disk+halo model and the MOND disk model, and evaluated the performance of these models in describing the observed data and to determine the most suitable model for each individual galaxy.*
-
-![Synthetic error-scaling experiment for 5-sigma model separation](/projects/astrostatistics-bayesian-modeling/Fig06_DarkMatter_s02_below_are_the_resulting_red_2_bic_and_aic_values_for_each_of_p03_762e9d9cb0.png)
-*An MCMC algorithm was also used to independently validate the best fitting parameters for the MOND models. Pictured above is one sample of the posteriors for each of the parameters Rdisk, Mdisk, and acrit for the NGC3198 galaxy rotation curve.*
+![Recovered transit depth and residual diagnostics](/projects/astrostatistics-bayesian-modeling/Fig28_Lab3_Transits_s03_the_transit_depth_of_0_000117_0_000004_with_respect_to_the_n_p03_80b61ce9f8.png)
+*Transit fitting after removal of the modeled baseline and periodic systematics.*

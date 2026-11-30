@@ -14,6 +14,5 @@ export const PROJECT_DISPLAY_CONFIG: Record<string, ProjectDisplayConfigEntry> =
   'columbia-hybrid-rocket': { featured: false, order: 6 },
   'farout-propulsion-mentorship': { featured: false, order: 7 },
   'advanced-machining-fundamentals': { featured: false, order: 8 },
-  'cnc-lab-modernization': { featured: false, order: 9 },
-  'home-lab-networking': { featured: false, order: 10 },
+  'home-lab-networking': { featured: false, order: 9 },
 };

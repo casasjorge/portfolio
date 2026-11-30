@@ -4,34 +4,22 @@ export const meta = {
   "heroMedia": "/projects/columbia-hybrid-rocket/2019/2019-columbia-rockets-nozzle-cad-iso-01.png"
 }
 
-Role: Propulsion Member (Nozzle Focus)
+My first contribution to the Columbia hybrid program was the design and fabrication of the first-generation graphite nozzle. I used compressible-flow theory to establish a baseline, then assessed the same part through CFD, first-pass structural and thermal analysis, and machining.
 
-This year established the analytical foundation of the propulsion program. The focus was converting compressible-flow theory into a manufacturable nozzle architecture and learning where ideal assumptions failed in real geometry.
+## Baseline Flow Analysis
 
-## First Nozzle Architecture and Performance Target
-**Insight:** Designed GEN 1 pressure-optimized nozzle at Ae/At about 4.8-5.1.
+The analytical model provided a reference for expansion through the nozzle. The first CFD results indicated departures from the assumed flow near the transition out of the throat. The Mach and pressure fields helped locate those departures and gave the next design iteration a specific region to investigate. The contours show features predicted by the model for the imposed conditions.
 
-The first-generation graphite nozzle was sized for hybrid motor operating conditions and ambient launch assumptions. I translated isentropic design constraints into CAD-ready geometry and built the baseline contour around practical manufacturing limits, not just ideal equations.
+![Computed Mach contours for the first nozzle](/projects/columbia-hybrid-rocket/2019/2019-columbia-rockets-cfd-mach-contours-01.png)
+*Predicted flow for the original nozzle geometry.*
 
-![GEN 1 Nozzle CAD](/projects/columbia-hybrid-rocket/2019/2019-columbia-rockets-nozzle-cad-iso-01.png)
+## Thermal and Structural Screening
 
-## Early CFD Findings and Shock Behavior
-**Insight:** CFD revealed early non-ideal flow behavior near the throat.
+I ran preliminary assessments of the stresses, deformation, and transient heating expected during a firing. The purpose was to screen the part for concerns that aerodynamic analysis alone could not address. The results depended on the assumed material properties, supports, and thermal loads, so I kept them as design evidence for the baseline revision.
 
-Initial CFD runs showed flow features that deviated from clean isentropic expansion, including indications of early shock behavior and pressure decay near the throat-expansion transition. That finding reframed the work from "designing a nozzle" to diagnosing the mechanisms behind thrust loss.
+## Fabrication
 
-![Mach Contour Diagnostics](/projects/columbia-hybrid-rocket/2019/2019-columbia-rockets-cfd-mach-contours-01.png)
+I machined the graphite hardware and its aluminum support. Setup, tool access, and fit imposed constraints that the idealized flow contour did not capture. The manufactured hardware established a physical baseline, and the early analysis established what to compare when that baseline was revised.
 
-## Structural and Thermal Feasibility
-**Insight:** Began coupled FEA validation of pressure and thermal limits.
-
-I performed first-pass structural and thermal checks to bound stress, deformation, and heat load under expected firing conditions. This step identified where geometry was mechanically viable but still aerodynamically improvable, preventing overconfidence from purely analytical results.
-
-![Transient Thermal Model](/projects/columbia-hybrid-rocket/2019/2019-columbia-rockets-transient-thermal-simulation-01.png)
-
-## From Model to Hardware
-**Insight:** Machined GEN 1 nozzle hardware and modular aluminum support.
-
-The year closed with physical fabrication of GEN 1 hardware, including graphite nozzle components and an aluminum modular support interface. Building and machining the design exposed tolerance, assembly, and integration constraints that are easy to miss in simulation-only workflows.
-
-![GEN 1 Manufacturing](/projects/columbia-hybrid-rocket/2019/2019-columbia-rockets-nozzle-manufacturing-boring-operation-01.png)
+![Machining the first nozzle](/projects/columbia-hybrid-rocket/2019/2019-columbia-rockets-nozzle-manufacturing-boring-operation-01.png)
+*A fabrication photo from the first nozzle revision.*

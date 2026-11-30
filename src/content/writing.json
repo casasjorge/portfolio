@@ -5,7 +5,7 @@
       "slug": "three-body-slingshot-paper",
       "title": "Gravitational Slingshot Dynamics in Three-Body Systems",
       "type": "research",
-      "abstract": "Numerical investigation of energy amplification and orbital scattering in three-body gravitational slingshots around star–planet systems.",
+      "abstract": "Numerical study of planar gravity assists in eccentric binaries. Compares effective encounter widths above energy-gain thresholds against isolated moving-body controls and tests sensitivity to integration boundaries.",
       "date": "2026",
       "tags": [
         "astrophysics",
@@ -23,7 +23,7 @@
       "slug": "orbital-determination-research-paper",
       "title": "Orbital Determination Research Paper",
       "type": "research",
-      "abstract": "Astrometric orbit determination work focused on estimating orbital elements from observational data.",
+      "abstract": "Collaborative study of asteroid 1991 PM5 using calibrated CCD astrometry, the iterative Method of Gauss, and Monte Carlo propagation of measurement uncertainty.",
       "date": "2018",
       "tags": [
         "astrophysics",
@@ -147,7 +147,7 @@
       "slug": "astrostatistics-final-dark-matter-vs-mond",
       "title": "Final Project: Dark Matter vs MOND Rotation-Curve Model Discrimination",
       "type": "project",
-      "abstract": "Galaxy rotation curves fit under cold dark matter and MOND frameworks using MCMC validation plus AIC/BIC diagnostics, with synthetic error-scaling tests to quantify data quality required for decisive model separation.",
+      "abstract": "Compares disk-plus-halo and MOND fits to galaxy rotation curves using posterior diagnostics and information criteria. Synthetic data test how measurement precision affects model discrimination under the study’s assumptions.",
       "date": "2023-06",
       "tags": [
         "astrostatistics",

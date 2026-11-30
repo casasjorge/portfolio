@@ -4,34 +4,16 @@ export const meta = {
   "heroMedia": "/projects/columbia-hybrid-rocket/2020/2020-columbia-rockets-cfd-contour-full-optimized-01.png"
 }
 
-Role: Nozzle Redesign Lead
+During remote operations, I used CFD to compare the first nozzle contour with a revised design. The comparison asked whether the change altered the expansion field and the predicted performance under the modeled operating conditions.
 
-During the remote year, the propulsion effort became primarily computational: iterate geometry, benchmark performance, and validate every improvement against flow diagnostics. This period turned CFD from a visualization tool into a decision tool.
+## Comparing Flow Fields and Performance
 
-## Baseline Failure Mode Characterization
-**Insight:** Isolated shock and separation behavior in GEN 1 as the dominant efficiency limiter.
+I first used the baseline Mach and pressure fields to locate where the model indicated departures from the intended expansion. I then compared those fields with the revised contour, using the same visual scales where the underlying data permit. The model indicated that the shock feature shifted farther downstream in the revised case. Examining the fields alongside the integrated performance metrics helped separate a localized change in the flow from a change in the reported thrust prediction.
 
-I benchmarked the baseline contour and identified where expansion quality degraded near the throat and early diverging segment. Rather than treating this as a generic underperformance result, the analysis tied loss mechanisms to local contour behavior that could be redesigned.
+The project record reports approximately 3.3% higher specific impulse and 3.6% higher thrust for the revised case relative to the first-generation simulation. Those values describe the difference between two modeled cases. Their interpretation depends on the comparability of the operating conditions and on mesh, solver, and model sensitivity. The available project record does not tie these deltas to a matched measurement campaign.
 
-![Baseline Contour CFD](/projects/columbia-hybrid-rocket/2020/2020-columbia-rockets-cfd-contour-full-baseline-01.png)
+![Computed contours near the throat of the original nozzle](/projects/columbia-hybrid-rocket/2020/2020-columbia-rockets-cfd-throat-zoom-baseline-01.png)
+*Baseline CFD result, focused on the throat region.*
 
-## GEN 2 Geometry Iteration
-**Insight:** Refined expanding parabolic contour to shift shock downstream and stabilize expansion.
-
-The redesign targeted smoother pressure-gradient evolution through the diverging section. By adjusting contour curvature and throat-adjacent geometry, the updated profile reduced early adverse behavior and improved plume development.
-
-![Optimized Contour CFD](/projects/columbia-hybrid-rocket/2020/2020-columbia-rockets-cfd-contour-full-optimized-01.png)
-
-## Quantified Performance Gains
-**Insight:** Demonstrated measurable gains without changing chamber pressure class.
-
-GEN 2 benchmarking produced clear improvements over GEN 1: specific impulse increased by about 3.3%, thrust increased by about 3.56%, and pressure-ratio recovery improved by about 25%. The significance was not just the gains, but that they were traceable to geometry changes and repeatable simulation conditions.
-
-![Throat-Region Comparison](/projects/columbia-hybrid-rocket/2020/2020-columbia-rockets-cfd-throat-zoom-optimized-01.png)
-
-## Decision-Quality Benchmarking Pipeline
-**Insight:** Converted qualitative contour discussions into quantitative design decisions.
-
-I structured side-by-side GEN 1 vs GEN 2 comparisons using consistent Mach and pressure visualizations, allowing the team to choose designs from evidence rather than preference. This year set the program's modeling standard for later subsystem integration work.
-
-![Baseline Throat Reference](/projects/columbia-hybrid-rocket/2020/2020-columbia-rockets-cfd-throat-zoom-baseline-01.png)
+![Computed contours near the throat of the revised nozzle](/projects/columbia-hybrid-rocket/2020/2020-columbia-rockets-cfd-throat-zoom-optimized-01.png)
+*Revised CFD result showing the corresponding region.*

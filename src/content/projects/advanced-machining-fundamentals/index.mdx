@@ -1,8 +1,10 @@
 ﻿export const project = {
-  "title": "Fundamentals of Advanced Machining (Teaching Series)",
+  "title": "Lead Machinist & CNC Programmer · Columbia",
+  "shortDescription": "I restored teaching-shop equipment, adapted CAM for legacy CNC controls, and developed machining instruction.",
   "tags": [
     "manufacturing",
     "cnc-machining",
+    "tooling",
     "teaching",
     "first-principles",
     "cam"
@@ -10,11 +12,11 @@
   "heroImage": "/projects/advanced-machining-fundamentals/lecture-pages/page-001.png",
   "heroImageMode": "technical-diagram",
   "openingSummary": {
-    "problem": "Students often learn feeds-and-speeds tables without understanding machine and cutting limits.",
-    "role": "Designed and delivered a multi-part machining lecture series.",
-    "method": "Connected material properties, spindle power/torque, engagement, heat, and CAM choices.",
-    "result": "The deck was reused in shop discussions and advanced sessions; no controlled learning assessment is claimed.",
-    "status": "Completed May 2025; teaching outcomes are described as practical observations."
+    "problem": "Keep a teaching shop usable across legacy and modern machine controls, tooling, and student workflows.",
+    "role": "Lead Machinist and CNC Programmer, Columbia Mechanical Engineering Teaching Lab.",
+    "method": "Recommissioned equipment, supported Tormach retrofits, adapted a CAM post for Anilam controls, and developed technical training.",
+    "result": "Documented work spans machine restoration, legacy CAM enablement, tooling records, and a published machining curriculum.",
+    "status": "Teaching lab role, 2023–2025. The lecture series is available as a separate Writing entry."
   },
   "mediaModes": {
     "/projects/advanced-machining-fundamentals/lecture-pages/page-001.png": "technical-diagram",
@@ -32,72 +34,41 @@
   ],
   "technologies": [
     "Fusion 360 CAM",
-    "CNC Milling (Fadal, Tormach)",
+    "CNC Milling (Fadal, Fryer, Tormach)",
     "Machining Theory",
     "Power Modeling",
-    "CAD/CAM Post-processing"
+    "CAD/CAM Post-processing",
+    "Anilam Controls",
+    "Shop Tooling and Metrology"
   ],
   "links": {
     "slides": "/projects/advanced-machining-fundamentals/Fundamentals of Advanced Machining.pdf",
     "videos": ""
   },
   "dates": {
-    "start": "2025-04",
-    "end": "2025-05"
+    "start": "2023-08",
+    "end": "2025-06"
   },
   "draft": false,
 }
 
-This teaching project was developed to address a recurring gap in machining education: students could follow feeds-and-speeds tables but lacked a generalized understanding of why machines behave the way they do. I designed and delivered a multi-part lecture series that reframes machining from first principles, starting with material hardness (BHN), unit power, spindle torque, and duty cycles.
+As Lead Machinist and CNC Programmer in Columbia's Mechanical Engineering Teaching Lab, I worked across machine restoration, CAM programming, tooling, and student instruction. I worked on recommissioning a Fadal VMC15 and on Tormach mill retrofits involving probing, tool handling, and coolant. I also digitized tooling records and wrote shop procedures so that setup could be taught and repeated across machines.
 
-Rather than optimizing for specific tools or machines, the framework emphasizes transferable reasoning applicable across different CNC platforms and materials. Topics include spindle power curves, thermal limits, tool engagement dynamics, chip thinning, and the tradeoffs between high-speed and high-efficiency machining.
+## CAM for Legacy Controls
 
-The goal was to help students replace fear-driven conservatism with bounded, explainable process tuning. The deck is a public record of the curriculum; the reported influence on shop discussions and later workshops is practical teaching context rather than a measured educational study.
+I adapted a CAM post-processor for the Anilam controls on the Fryer mills. The post connects a CAM toolpath with a program the control can interpret. That translation matters in a teaching shop because a familiar CAM workflow still has to produce code appropriate to the specific mill and its controller.
 
-## Series Design Goal
-**Insight:** Replace memorized feeds-and-speeds with portable first-principles reasoning
+## Fundamentals of Advanced Machining
 
-The lecture sequence was built to help students estimate safe and efficient cuts from machine limits, material properties, and engagement geometry. Instead of treating CAM presets as fixed truths, each module teaches how to derive a defensible starting point and adjust from measured behavior at the machine.
+I designed a lecture series to teach how to derive a starting point for a machining operation from the material, tool, engagement, and machine capability. Spindle speed, tooth count, and feed per tooth determine the programmed feed. Radial engagement affects the chip thickness the cutting edge sees, so changes in engagement can change tool load even when the commanded feed per tooth stays constant. I use these relationships to connect the toolpath back to the assumptions in a feeds-and-speeds table.
 
-![Series Design Goal](/projects/advanced-machining-fundamentals/lecture-pages/page-001.png)
+## Power, Torque, and Duty Cycle
 
-*Opening frame from the lecture deck*
+The curriculum uses $v_f = nzf_z$ to connect feed rate to spindle speed and chip load, and $P = \tau\omega$ to relate spindle power to torque at a given speed. A cut that fits within a machine's headline power rating can still exceed the torque available at the selected speed. I also distinguish the instantaneous demand of a cut from the duty-cycle and thermal limits that govern sustained operation. This gives students a way to compare strategies on the machine they actually have.
 
-## Core Technical Modules
-**Insight:** Power, torque, chip-load physics, and thermal limits tied into one decision flow
+## Observation and Adjustment
 
-The middle lectures connect spindle power curves, torque at low RPM, radial chip thinning, and heat generation so students can predict when a strategy will chatter, rub, or overload. This made it easier to choose between high-efficiency and high-speed paths based on machine capability rather than preference.
+In workshops, students used spindle load, sound, chip formation, and surface finish to compare the machine's response with their calculated starting point. The lecture example below connects the assumptions and calculated cutting demand to the cues that warrant an adjustment.
 
-![Core Technical Modules](/projects/advanced-machining-fundamentals/lecture-pages/page-029.png)
-
-*Representative visual from the power/engagement portion of the series*
-
-## Operational Impact in the Shop
-**Insight:** Machine feedback closes the loop between a calculated starting point and a reliable process
-
-In workshops, students used simple calculations and machine constraints to justify parameter changes, then compared those expectations with spindle load, sound, chip formation, surface finish, and tool condition. The material was later reused in SOP discussions and advanced sessions. Those observations support the curriculum's practical use, but they do not substitute for a controlled assessment of learning outcomes.
-
-![Operational Impact in the Shop](/projects/advanced-machining-fundamentals/lecture-pages/page-058.png)
-
-*Later-stage lecture material used during advanced instruction*
-
-## A Reusable Decision Sequence
-**Insight:** Separate instantaneous cutting demand from the machine's time-dependent thermal capacity
-
-A representative calculation moves from material and tool limits to surface speed, spindle speed, chip load, feed, engagement, and estimated power. Two relationships keep the chain visible:
-
-$$
-v_f = n z f_z
-$$
-
-and
-
-$$
-P = \tau \omega
-$$
-
-The resulting cutting-power demand should be compared with the spindle's speed-dependent power and torque curves. Duty cycle is then treated as a duration and thermal-capacity constraint; it does not automatically reduce the instantaneous power required by the cut. This distinction is important when translating a short, aggressive toolpath into a safe continuous process.
-
-![Worked examples connect cutting mechanics to CAM choices](/projects/advanced-machining-fundamentals/lecture-pages/page-023.png)
-
-*The full 70-page deck moves from mechanics and machine limits into practical CAM strategy.*
+![Worked lecture example connecting cutting mechanics to CAM choices](/projects/advanced-machining-fundamentals/lecture-pages/page-023.png)
+*A page from the Fundamentals of Advanced Machining lecture deck.*

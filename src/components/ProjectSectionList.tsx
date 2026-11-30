@@ -20,7 +20,7 @@ export function ProjectSectionList({
   className,
 }: ProjectSectionListProps) {
   return (
-    <div className={clsx(className)}>
+    <div className={clsx('overflow-x-clip md:overflow-x-visible', className)}>
       {sections.map((section, idx) => {
         const mediaItems =
           section.mediaItems && section.mediaItems.length > 0
