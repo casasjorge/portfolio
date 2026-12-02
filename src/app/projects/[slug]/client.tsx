@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { AnimatedSection } from '@/components/AnimatedSection';
+import { ArticleFigureLightbox } from '@/components/ArticleFigureTrigger';
 import { ProjectContentShell } from '@/components/ProjectContentShell';
 import { ProjectSectionList } from '@/components/ProjectSectionList';
-import { Lightbox } from '@/components/Lightbox';
+import { Lightbox, type LightboxImageDetails } from '@/components/Lightbox';
 import { BlurImage } from '@/components/BlurImage';
 import { layoutClassNames } from '@/components/LayoutPrimitives';
 import { PageShell } from '@/components/PageShell';
@@ -84,6 +85,23 @@ export default function ProjectDetailClient({
     setIsLightboxOpen,
     openLightboxBySrc,
   } = useLightbox(lightboxImages);
+  const [articleImageDetails, setArticleImageDetails] = useState<Record<string, LightboxImageDetails>>({});
+  const registerArticleFigure = useCallback((src: string, details: LightboxImageDetails) => {
+    setArticleImageDetails((current) => ({ ...current, [src]: details }));
+
+    return () => {
+      setArticleImageDetails((current) => {
+        if (current[src] !== details) return current;
+        const next = { ...current };
+        delete next[src];
+        return next;
+      });
+    };
+  }, []);
+  const articleLightbox = useMemo(
+    () => ({ open: openLightboxBySrc, register: registerArticleFigure }),
+    [openLightboxBySrc, registerArticleFigure]
+  );
 
   const linkItems = [
     { key: 'github', label: 'View on GitHub', variant: 'solid' },
@@ -191,7 +209,11 @@ export default function ProjectDetailClient({
           </motion.div>
 
           {/* Full Description / Narrative Sections */}
-          {project.sections && project.sections.length > 0 ? (
+          {project.narrativeLayout === 'article' && children ? (
+            <ArticleFigureLightbox.Provider value={articleLightbox}>
+              {children}
+            </ArticleFigureLightbox.Provider>
+          ) : project.sections && project.sections.length > 0 ? (
             // Scrollytelling Layout
             <div className="mb-24">
               <motion.div variants={fadeInUp} className="mb-12">
@@ -416,6 +438,8 @@ export default function ProjectDetailClient({
         isOpen={isLightboxOpen}
         onClose={() => setIsLightboxOpen(false)}
         onIndexChange={setLightboxIndex}
+        enableZoom={project.narrativeLayout === 'article'}
+        imageDetails={articleImageDetails}
       />
     </PageShell>
   );

@@ -1,3 +1,47 @@
+export const reportPage = (file, title, page) => ({
+  href: '/projects/astrostatistics-bayesian-modeling/' + file + '.pdf#page=' + page,
+  label: title + ', p. ' + page,
+})
+
+export const figures = {
+  radialVelocity: { id: 'figure-exoplanet-detection', number: 1 },
+  astrometry: { id: 'figure-astrometry', number: 2 },
+  transitMethod: { id: 'figure-transit-photometry', number: 3 },
+  glieseObservations: {
+    id: 'figure-gliese-581-observations', number: 4, source: reportPage('Lab4', 'Lab 4', 1),
+  },
+  validation: {
+    id: 'figure-gliese-581-validation', number: 5, source: reportPage('Lab4', 'Lab 4', 3),
+  },
+  rotation: {
+    id: 'figure-galaxy-rotation', number: 6, source: reportPage('Final', 'Final report', 1),
+  },
+  rotationComparison: {
+    id: 'figure-rotation-simulation', number: 7, source: reportPage('Final', 'Final report', 3),
+  },
+  hubble: {
+    id: 'figure-hubble-diagram', number: 8, source: reportPage('Lab1', 'Lab 1', 2),
+  },
+  hubbleBootstrap: {
+    id: 'figure-hubble-bootstrap', number: 9, source: reportPage('Lab1', 'Lab 1', 3),
+  },
+  brownDwarf: {
+    id: 'figure-brown-dwarf-fit', number: 10, source: reportPage('Lab2', 'Lab 2', 1),
+  },
+  brownPosterior: {
+    id: 'figure-brown-dwarf-posterior', number: 11, source: reportPage('Lab2', 'Lab 2', 3),
+  },
+  transitBaseline: {
+    id: 'figure-transit-baseline', number: 12, source: reportPage('Lab3', 'Lab 3', 2),
+  },
+  transit: {
+    id: 'figure-transit-recovery', number: 13, source: reportPage('Lab3', 'Lab 3', 3),
+  },
+  transitRms: {
+    id: 'figure-transit-residual-rms', number: 14, source: reportPage('Lab3', 'Lab 3', 3),
+  },
+}
+
 export const project = {
   "title": "Astrostatistics & Bayesian Inference Projects",
   "tags": [
@@ -8,17 +52,22 @@ export const project = {
     "research"
   ],
   "heroImage": "/projects/astrostatistics-bayesian-modeling/hero.jpg",
-  "shortDescription": "Five studies use noisy astronomical measurements to ask what we can infer about planets, stars, galaxies, and cosmic expansion.",
+  "shortDescription": "Five studies in astronomical inference and model testing.",
+  "narrativeLayout": "article",
+  "contentsLabels": {
+    "does-another-planet-improve-the-prediction": "Gliese 581",
+    "can-a-rotation-curve-distinguish-dark-matter-from-modified-gravity": "Galaxy rotation",
+    "from-the-hubble-constant-to-an-expansion-timescale": "Hubble time",
+    "what-a-brown-dwarf-spectrum-can-tell-us-about-temperature": "Brown-dwarf spectra",
+    "recovering-a-transit-from-a-variable-light-curve": "Transit recovery"
+  },
   "gallery": [
     "/projects/astrostatistics-bayesian-modeling/hero.jpg",
     "/projects/astrostatistics-bayesian-modeling/Fig15_Lab1_HubbleTime_s01_lab_1_hubble_time_jorge_casas_pablo_drake_p01_3ea6a2e471.png",
-    "/projects/astrostatistics-bayesian-modeling/Fig18_Lab2_BrownDwarfMCMC_s01_lab_2_mcmc_jorge_casas_pablo_drake_p01_75327a756e.png",
     "/projects/astrostatistics-bayesian-modeling/Fig23_Lab3_Transits_s02_the_following_model_was_used_in_the_mcmc_algorithm_to_detren_p01_28cc9c00f6.png",
-    "/projects/astrostatistics-bayesian-modeling/Fig26_Lab3_Transits_s03_the_transit_depth_of_0_000117_0_000004_with_respect_to_the_n_p01_290f07afe0.png",
     "/projects/astrostatistics-bayesian-modeling/Fig29_Lab4_RV_ModelSelection_s01_lab_4_model_sel_jorge_casas_pablo_drake_p01_027a223f4b.png",
     "/projects/astrostatistics-bayesian-modeling/Fig31_Lab4_RV_ModelSelection_s02_once_the_four_models_have_been_computed_we_calculate_several_p01_6cf8ac0cd0.png",
-    "/projects/astrostatistics-bayesian-modeling/Fig01_DarkMatter_s01_ind_project_dark_matter_jorge_casas_p01_014de1aa98.png",
-    "/projects/astrostatistics-bayesian-modeling/Fig07_DarkMatter_s03_by_progressively_reducing_the_errors_in_a_hypothetical_data_p01_cdd66ae2d0.png"
+    "/projects/astrostatistics-bayesian-modeling/Fig01_DarkMatter_s01_ind_project_dark_matter_jorge_casas_p01_014de1aa98.png"
   ],
   "technologies": [
     "Python",
@@ -39,47 +88,180 @@ export const project = {
   "draft": false,
 }
 
-A telescope gives us measurements such as brightness, color, and wavelength. The quantities we care about, such as an object's temperature or a planet's orbit, usually have to be inferred. Two explanations can fit the same observations, and a good fit can still leave important parameters uncertain. Across five studies, I used different ways of checking what each data set could tell me.
+## Introduction
+
+The following five mini-projects survey computational techniques for astrophysical applications, ranging from estimating an expansion timescale for the universe to testing the evidence for an additional planet around Gliese 581. Pablo Drake and I coauthored the first four investigations. The galaxy rotation-curve comparison was my independent project.
+
+All five start from quantities an instrument can measure, such as a shift in wavelength or a change in brightness, and infer something that is harder to observe directly. The distinction matters. A velocity measurement can be precise even when several combinations of planetary periods explain it, and a spectrum can carry a clear thermal signal while leaving its interpretation sensitive to how the source is modeled. I used regression, Bayesian sampling, and model comparison to work through those differences in specific data sets.
 
 ## Does Another Planet Improve the Prediction?
 
-A planet tugs on its star as they orbit one another. From Earth, that motion appears as a small shift in the star's spectrum as it moves toward or away from us. In the Gliese 581 data, the question was whether adding another orbit helped explain those shifts.
+Several complementary measurements have established how common planets are around other stars. In the radial-velocity method, we measure the component of a star's motion along our line of sight. As a planet and its host star orbit their common center of mass, the stellar spectrum shifts toward shorter wavelengths when the star approaches us and toward longer wavelengths when it recedes. <FigureRef figure={figures.radialVelocity} /> shows how that motion displaces an absorption line. The timing and amplitude of the shifts constrain the orbit and can give a minimum estimate of the planet's mass. A more face-on orbit projects less of the motion along our line of sight, so the mass estimate also depends on inclination.
 
-I fitted several candidate sets of orbits. A model with more planets has more freedom to match the measured points, so I tested how it predicted observations that had been held out of the fit. The more complex models did not consistently predict those observations better, and some orbital phases remained poorly constrained. The verdict applies to the data and models in the study.
+<ArticleFigure figure={figures.radialVelocity} aspectRatio="720 / 400" caption="Radial velocity. A schematic absorption line shifts to shorter or longer wavelengths with the star's motion along our line of sight.">
 
-![Gliese 581 model ranking and fold-by-fold validation](/projects/astrostatistics-bayesian-modeling/Fig37_Lab4_RV_ModelSelection_s03_we_will_also_test_the_performance_of_our_models_using_three_p05_993621b6e1.png)
-*Held-out performance across folds tests whether an improvement in fit survives when part of the radial-velocity record is withheld.*
+![Two absorption profiles centered at different wavelengths, showing a blueward and redward shift](/projects/astrostatistics-bayesian-modeling/detection-radial-velocity.webp)
 
-## Data Precision and Galaxy Rotation Curves
+</ArticleFigure>
 
-A galaxy rotation curve shows how fast material orbits at different distances from the center. The same measured curve can support different explanations for the gravitational pull. I compared models with a visible disk and a dark matter halo against models using a modified gravity law.
+Astrometry measures a different component of the same motion. It follows a star's position across the plane of the sky. After allowing for its ordinary proper motion and annual parallax, astronomers look for a small orbital displacement. <FigureRef figure={figures.astrometry} /> illustrates the periodic deviation from a straight proper-motion track. The Gaia space observatory's precision measurements of stellar positions and motions make this approach possible for some systems. [ESA explanation of astrometry](https://www.esa.int/ESA_Multimedia/Videos/2019/12/Detecting_exoplanets_with_astrometry)
 
-I checked which model parameters the observations could constrain, then made synthetic observations and varied their uncertainties. That let me ask how precise the measurements would need to be before the two candidate explanations became easier to distinguish. The answer depends on the models and measurement errors assumed in the synthetic study.
+<ArticleFigure figure={figures.astrometry} aspectRatio="720 / 400" caption="Astrometry. The solid curve shows an illustrative path on the sky with an orbital wobble. The dashed line shows the proper-motion baseline.">
 
-![Galaxy rotation-curve fits under dark matter and MOND models](/projects/astrostatistics-bayesian-modeling/Fig02_DarkMatter_s01_ind_project_dark_matter_jorge_casas_p02_c20c02c1bb.png)
-*Fits to the observed rotation curves. The synthetic study varied the measurement uncertainties separately to see when the candidate models become easier to distinguish.*
+![A curved apparent stellar path compared with a straight proper-motion baseline](/projects/astrostatistics-bayesian-modeling/detection-astrometry.webp)
 
-## Expansion Rate and Hubble Time
+</ArticleFigure>
 
-Type Ia supernovae give astronomers a way to estimate distances. At low redshift, comparing those distances with recession speeds gives an estimate of the local expansion rate. I fitted the relationship $v = H_0 d$ with more weight given to measurements with smaller reported uncertainties.
+Transit photometry measures the light we receive. If the orbit is close enough to edge-on, the planet periodically passes in front of its host star and blocks part of the stellar disk. In <FigureRef figure={figures.transitMethod} />, the dip marks that passage. A larger planet produces a deeper dip around the same star. A closer orbit makes a transit more likely from our viewing angle and usually makes repeated transits easier to observe. These effects shape which planets a survey is most likely to detect. [NASA overview of detection methods](https://science.nasa.gov/exoplanets/how-we-find-and-characterize/)
 
-I used resampling to see how uncertainty in the fitted slope carried through to its reciprocal, the Hubble time. That number gives a characteristic timescale for expansion. Estimating the age of the universe also requires knowing how the expansion rate has changed over time.
+<ArticleFigure figure={figures.transitMethod} aspectRatio="720 / 400" caption="Transit photometry. The schematic light curve shows the drop in relative brightness during a transit.">
 
-![Distance–velocity fit for Type Ia supernovae](/projects/astrostatistics-bayesian-modeling/Fig17_Lab1_HubbleTime_s02_the_relationship_between_distance_and_velocity_seems_linear_p01_3341e572d4.png?bg=white)
-*The supernova distance–velocity data used to estimate the local slope.*
+![A brightness curve dips while a planet crosses the visible stellar disk](/projects/astrostatistics-bayesian-modeling/detection-transit.webp)
 
-## Brown-Dwarf Temperature Inference
+</ArticleFigure>
 
-The spectrum of a brown dwarf carries information about its temperature. In my simplified model, temperature changes the shape of the thermal spectrum, while a separate parameter scales its overall brightness. Several combinations can describe a limited wavelength range well, so I used Bayesian sampling to inspect which combinations the observations supported. I also varied the starting assumptions about temperature to see how much they influenced the estimate.
+### Comparing orbital models for Gliese 581
 
-![Brown-dwarf sampling diagnostics for temperature and normalization](/projects/astrostatistics-bayesian-modeling/Fig20_Lab2_BrownDwarfMCMC_s01_lab_2_mcmc_jorge_casas_pablo_drake_p03_9a8e03dbc9.png?bg=white)
-*Diagnostics from the brown-dwarf spectral fit and its temperature and normalization parameters.*
+<FigureRef figure={figures.glieseObservations} /> shows the radial-velocity measurements we used. Some observations arrive in tight clusters, with long gaps elsewhere. The error bars indicate the uncertainty on individual measurements. The spacing also matters because an orbital fit has to explain measurements made at different phases, and the observations sample some parts of a candidate orbit more densely than others.
 
-## Transit Signal Extraction
+<ArticleFigure figure={figures.glieseObservations} aspectRatio="738 / 552" caption="Gliese 581 radial velocities over time with measurement error bars. The report reproduces the observations from Vogt et al. (2010).">
 
-When a planet crosses in front of a star, it produces a small dip in the star's measured brightness. A slow drift or a repeating instrumental signal can obscure that dip. I used the broader brightness record to fit those background patterns before estimating the transit depth.
+![Radial velocity versus observation time with error bars and irregular spacing between observing runs](/projects/astrostatistics-bayesian-modeling/gliese-581-radial-velocities.webp)
 
-I then checked what happened when nearby measurements were averaged. Independent errors tend to decrease predictably with averaging. If the leftover fluctuations persist, nearby measurements may share an error and give less independent information than their number suggests.
+</ArticleFigure>
 
-![Recovered transit depth and residual diagnostics](/projects/astrostatistics-bayesian-modeling/Fig28_Lab3_Transits_s03_the_transit_depth_of_0_000117_0_000004_with_respect_to_the_n_p03_80b61ce9f8.png)
-*Transit fitting after removal of the modeled baseline and periodic systematics.*
+We compared four candidate models, including versions with proposed planets f and g separately and together. The lab approximated each orbit's contribution with a sinusoid. The amplitude $K_i$, period $P_i$, and phase $\phi_i$ describe how that orbit contributes to the measured velocity over time.
+
+$$
+v(t) = \sum_i K_i \sin\!\left(\frac{2\pi t}{P_i} + \phi_i\right).
+$$
+
+Adding an orbit gives the fit more freedom. The lab compared the Akaike and Bayesian information criteria, which charge different penalties for the number of fitted parameters $k$. Here $\widehat L$ is the maximized likelihood and $N$ is the number of observations.
+
+$$
+\begin{aligned}
+\mathrm{AIC} &= 2k - 2\ln \widehat L, \\
+\mathrm{BIC} &= k\ln N - 2\ln \widehat L.
+\end{aligned}
+$$
+
+We also scored predictions against observations held out of the fit. The combined model was preferred in roughly 70% of the comparisons counted in the report, although its lead varied across tests and at least one orbital phase was poorly constrained. <FigureRef figure={figures.validation} /> breaks out the model selections by validation scheme. Interpreting those frequencies as evidence for a planet would require accounting for the observation schedule, stellar variability, and the assumptions shared by the candidate models.
+
+<ArticleFigure figure={figures.validation} aspectRatio="2048 / 1620" caption="Model preferences across three cross-validation schemes. The combined f + g model was selected most often in each scheme. Its lead was smaller with 24-fold validation.">
+
+![Grouped bars comparing four Gliese 581 models across leave-30-out, leave-60-out, and 24-fold validation](/projects/astrostatistics-bayesian-modeling/Fig37_Lab4_RV_ModelSelection_s03_we_will_also_test_the_performance_of_our_models_using_three_p05_993621b6e1.png)
+
+</ArticleFigure>
+
+## Can a Rotation Curve Distinguish Dark Matter from Modified Gravity?
+
+A rotation curve plots orbital speed against distance from a galaxy's center. The luminous disk contributes to the gravitational field. Adding a dark matter halo or changing the assumed law of gravity can also change the predicted speeds at large radii. In the MOND calculation used in the report, the predicted circular speed at radius $R$ follows from the modeled radial acceleration $g_{\mathrm{MOND}}(R)$.
+
+$$
+v_{\mathrm{MOND}}(R) = \sqrt{R\,g_{\mathrm{MOND}}(R)}.
+$$
+
+I compared disk-plus-halo models with modified Newtonian dynamics, or MOND, for NGC 3198, M33, and NGC 2403. <FigureRef figure={figures.rotation} /> shows the M33 fits. Some candidate curves follow one another closely over part of the measured radius range. The reported model preferences varied by galaxy. MOND ranked better for NGC 3198, while halo models were favored for the other two. A critical acceleration parameter was poorly constrained in part of the analysis.
+
+<ArticleFigure figure={figures.rotation} aspectRatio="854 / 545" caption="M33 rotation-curve measurements and four candidate fits. The points with error bars are measured speeds. The lines show the model predictions by radius.">
+
+![Measured rotation speeds for M33 and the curves from the disk, halo, combined, and MOND models](/projects/astrostatistics-bayesian-modeling/Fig02_DarkMatter_s01_ind_project_dark_matter_jorge_casas_p02_c20c02c1bb.png)
+
+</ArticleFigure>
+
+I then generated synthetic observations with smaller assumed errors to explore how improved measurements might change the comparison. In <FigureRef figure={figures.rotationComparison} />, the disk-only curve separates from the alternatives as the number of synthetic observations grows. The remaining curves stay much closer together. The result depends on the model used to generate the data, where I sampled the velocities, and the assumed errors.
+
+<ArticleFigure figure={figures.rotationComparison} aspectRatio="939 / 603" caption="Bayesian information criterion against the number of simulated NGC 3198 observations. Lower values are preferred under this criterion. The gray bands show the report's uncertainty regions for the simulated data.">
+
+![BIC for four candidate models across sample sizes, with the disk-only curve rising away from the other three](/projects/astrostatistics-bayesian-modeling/rotation-synthetic-bic.webp)
+
+</ArticleFigure>
+
+## From the Hubble Constant to an Expansion Timescale
+
+Type Ia supernovae can serve as distance indicators because their observed brightness can be related to a standardized intrinsic brightness. For nearby galaxies, redshift gives an estimate of recession speed. The lab plotted distance on the vertical axis and recession speed on the horizontal axis, so the fitted slope estimates $H_0^{-1}$. A data point with a smaller reported uncertainty has more influence in the weighted fit. <FigureRef figure={figures.hubble} /> shows the linear fit alongside its residuals.
+
+<ArticleFigure figure={figures.hubble} aspectRatio="2048 / 1638" caption="Supernova distances against recession velocities, with the weighted fit above and the distance residuals below.">
+
+![Weighted distance-on-velocity fit for Type Ia supernovae, with a second panel showing residuals](/projects/astrostatistics-bayesian-modeling/Fig17_Lab1_HubbleTime_s02_the_relationship_between_distance_and_velocity_seems_linear_p01_3341e572d4.png?bg=white)
+
+</ArticleFigure>
+
+The lab also ran 1,000 bootstrap samples, perturbing sampled distances using their reported uncertainties and fitting another slope each time. <FigureRef figure={figures.hubbleBootstrap} /> shows the resulting spread. The lab reports $14.90 \pm 0.28$ billion years for the characteristic expansion timescale under the adopted fit. Turning that timescale into a cosmological age requires a model for how the expansion rate changed over time.
+
+<ArticleFigure figure={figures.hubbleBootstrap} aspectRatio="639 / 450" caption="Bootstrap distribution from the Hubble-time lab. The original axis says H₀. Its numerical scale corresponds to the distance-on-velocity slope, H₀⁻¹, reported on the same page.">
+
+![Histogram of bootstrap slopes centered near 0.0154, with an overlaid bell curve](/projects/astrostatistics-bayesian-modeling/hubble-bootstrap-distribution.webp)
+
+</ArticleFigure>
+
+## What a Brown-Dwarf Spectrum Can Tell Us About Temperature
+
+A thermal spectrum carries temperature information in its shape. <FigureRef figure={figures.brownDwarf} /> shows the measured log-flux points and the lab's initial manual fit. At the sampled wavelengths, the shape helps constrain temperature, while an overall offset accounts for the normalization of the flux. Depending on which wavelengths are measured, a change in one parameter can partially compensate for a change in the other.
+
+<ArticleFigure figure={figures.brownDwarf} aspectRatio="951 / 660" caption="Measured log flux and the initial blackbody curve fitted by eye. The comparison guided the starting model for sampling.">
+
+![Brown-dwarf log-flux measurements plotted against wavelength with an initial blackbody curve](/projects/astrostatistics-bayesian-modeling/brown-dwarf-spectrum-fit.webp)
+
+</ArticleFigure>
+
+The model prediction $m_i$ is in log-flux units. The additive offset $\alpha$ controls the normalization, and $B_\lambda$ is the Planck function evaluated at wavelength $\lambda_i$ and effective temperature $T_{\mathrm{eff}}$.
+
+$$
+\begin{aligned}
+m_i &= \alpha + \log_{10} B_\lambda(\lambda_i,T_{\mathrm{eff}}), \\
+B_\lambda(\lambda,T) &=
+\frac{2hc^2}{\lambda^5\bigl(e^{hc/(\lambda k_{\mathrm B} T)}-1\bigr)}.
+\end{aligned}
+$$
+
+The lab's Gaussian log likelihood weighs each difference between measured log flux $y_i$ and predicted log flux $m_i$ by the reported uncertainty $\sigma_i$.
+
+$$
+\ln \mathcal{L}_i =
+-\ln\!\left(\sqrt{2\pi}\,\sigma_i\right)
+-\frac{(y_i-m_i)^2}{2\sigma_i^2}.
+$$
+
+We used Markov chain Monte Carlo to explore the joint distribution and compared runs under different priors on temperature. The report gives median temperatures around 252 K under its uniform and log-uniform cases. In <FigureRef figure={figures.brownPosterior} />, higher temperatures pair with lower values of the normalization. The diagonal band is a direct view of the tradeoff between the two fitted parameters.
+
+<ArticleFigure figure={figures.brownPosterior} aspectRatio="636 / 651" caption="Temperature and log normalization under the log-uniform temperature prior. The histograms show the marginal distributions. The lower-left panel shows the joint distribution.">
+
+![Posterior corner plot with a diagonal joint distribution and separate histograms for temperature and log normalization](/projects/astrostatistics-bayesian-modeling/brown-dwarf-posterior.webp)
+
+</ArticleFigure>
+
+## Recovering a Transit from a Variable Light Curve
+
+A light curve measures brightness over time. In a weak transit, drifting brightness and periodic variation can be larger than the dip itself. In this coursework exercise, we used a simulated Hubble observation of four transits. A periodogram supplied an initial estimate of the oscillation period $P$. The fitted baseline combines an offset $a$, a linear drift $bt$, and sine and cosine terms at the same period so the model can adjust the amplitude and phase.
+
+$$
+\begin{aligned}
+F_{\mathrm{base}}(t) &= a + bt \\
+&\quad + c\sin\!\left(\frac{2\pi t}{P}\right) + d\cos\!\left(\frac{2\pi t}{P}\right).
+\end{aligned}
+$$
+
+<FigureRef figure={figures.transitBaseline} /> shows the fitted baseline following the large-scale oscillations in the raw measurements. Detrending makes it possible to compare the much smaller changes during the four transits on the same relative-flux scale.
+
+<ArticleFigure figure={figures.transitBaseline} aspectRatio="723 / 558" caption="Simulated Hubble flux over time. The orange baseline follows the drift and periodic variation in the blue measurements.">
+
+![Simulated flux measurements with a smooth fitted baseline tracing their periodic oscillation and upward drift](/projects/astrostatistics-bayesian-modeling/transit-baseline-fit.webp)
+
+</ArticleFigure>
+
+After detrending, we aligned the transits by time from their centers. <FigureRef figure={figures.transit} /> shows the folded measurements and the fitted drop in normalized flux. The report recovered a fractional depth of $0.000117 \pm 0.000004$ using its bootstrap procedure.
+
+<ArticleFigure figure={figures.transit} aspectRatio="2048 / 1607" caption="Folded transit measurements after detrending. The shallower and deeper horizontal levels show the fitted flux outside and during transit.">
+
+![Folded measurements with a fitted normal brightness level and a lower level during transit](/projects/astrostatistics-bayesian-modeling/Fig28_Lab3_Transits_s03_the_transit_depth_of_0_000117_0_000004_with_respect_to_the_n_p03_80b61ce9f8.png)
+
+</ArticleFigure>
+
+We then averaged neighboring residuals in bins of increasing size and tracked their root-mean-square scatter. Independent errors would give an RMS that falls as $n^{-1/2}$ for bins of $n$ points. In <FigureRef figure={figures.transitRms} />, the measured scatter diverges from that reference at larger bin sizes, a reason to check how much independent information those measurements contain.
+
+<ArticleFigure figure={figures.transitRms} aspectRatio="714 / 585" caption="RMS of the binned residuals against bin size. The straight reference line is the independent-noise scaling.">
+
+![Measured residual RMS versus bin size, departing from the independent-noise reference line at larger bin sizes](/projects/astrostatistics-bayesian-modeling/transit-residual-rms.webp)
+
+</ArticleFigure>

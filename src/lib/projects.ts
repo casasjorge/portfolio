@@ -56,6 +56,8 @@ export interface Project {
   tags: string[];
   heroImage: string;
   heroImageMode?: ProjectImageMode;
+  narrativeLayout?: 'article';
+  contentsLabels?: Record<string, string>;
   mediaModes?: ProjectImageModeMap;
   openingSummary?: ProjectOpeningSummary;
   gallery: string[];
@@ -431,6 +433,8 @@ function normalizeProject(
     tags: raw?.tags || [],
     heroImage: raw?.heroImage || '',
     heroImageMode: raw?.heroImageMode,
+    narrativeLayout: raw?.narrativeLayout,
+    contentsLabels: raw?.contentsLabels,
     mediaModes: raw?.mediaModes,
     openingSummary: raw?.openingSummary,
     gallery: raw?.gallery || [],

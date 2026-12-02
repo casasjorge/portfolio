@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { getProjectSlugs, getProjectBySlug, getProjectMDXContent } from '@/lib/projects';
 import { getWritingsByProjectSlug } from '@/lib/writing';
+import { ProjectArticle } from '@/components/ProjectArticle';
 import { mdxComponents } from '@/components/mdx/MDXComponents';
 import ProjectDetailClient from './client';
 
@@ -45,7 +46,13 @@ export default async function ProjectDetailPage({ params }: { params: { slug: st
 
   return (
     <ProjectDetailClient project={project} relatedWritings={relatedWritings}>
-      {shouldRenderProjectBody && MDXContent && (
+      {project.narrativeLayout === 'article' && MDXContent ? (
+        <ProjectArticle
+          Content={MDXContent}
+          sectionTitles={project.sections?.map(({ title }) => title) ?? []}
+          contentsLabels={project.contentsLabels}
+        />
+      ) : shouldRenderProjectBody && MDXContent && (
         <div className="max-w-3xl">
           <MDXContent components={mdxComponents} />
         </div>
